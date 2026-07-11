@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COM 402 — Study & Quiz (Modules 6–9)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a1f; --page:#0f1124; --panel:#1b1d3a; --panel2:#282b52; --ink:#eef0fb;
+    --muted:#9aa0c9; --line:#343869; --navy:#7c8bff; --blue:#4255ff; --blue-d:#3140c9;
+    --gold:#ffcd1f; --good:#2fd08a; --good-bg:#14311f; --bad:#ff6b6b; --bad-bg:#3a1c24;
+    --warn:#e8b84b; --warn-bg:#33290f; --chip:#282b52; --pink-bg:#2c1d3f; --pink-ink:#e69ad0;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--page); color:var(--ink);
+    font:16px/1.6 "Lato","Helvetica Neue",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:flex; flex-direction:column; min-height:100vh;
+  }
+  /* ---- UVic-style header ---- */
+  header.brand{background:var(--panel);border-bottom:1px solid var(--line)}
+  header.brand .row{max-width:1000px;margin:0 auto;padding:16px;display:flex;align-items:center;gap:16px}
+  .logo{font-weight:900;font-size:30px;letter-spacing:-1px;color:var(--navy);line-height:1}
+  .logo .v1{color:var(--blue)} .logo .v2{color:var(--gold)} .logo .v3{color:#2e8b57}
+  .course-line{font-size:22px;font-weight:700;color:var(--navy)}
+  nav.tabs{position:sticky;top:0;z-index:10;background:#141531;display:flex;gap:0;padding:0 16px;overflow-x:auto;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+  nav.tabs .inner{max-width:1000px;margin:0 auto;display:flex;width:100%}
+  nav.tabs button{
+    background:transparent;border:none;border-bottom:4px solid transparent;color:#dfe7ef;
+    font-family:inherit;font-size:15px;font-weight:700;padding:16px 18px;cursor:pointer;
+    white-space:nowrap;transition:.15s;
+  }
+  nav.tabs button:hover{color:#fff;background:rgba(255,255,255,.08)}
+  nav.tabs button.active{color:#fff;border-bottom-color:var(--gold)}
+  /* breadcrumb / meta strip */
+  .crumbs{background:var(--panel);border-bottom:1px solid var(--line)}
+  .crumbs .row{max-width:1000px;margin:0 auto;padding:12px 16px;font-size:14px;color:var(--muted)}
+  .crumbs .here{background:var(--pink-bg);color:var(--pink-ink);border-radius:4px;padding:2px 8px;font-weight:700}
+  .crumbs .sep{margin:0 8px;color:#b6c0c9}
+  .meta-strip{max-width:1000px;margin:10px auto 0;padding:0 16px}
+  .pill{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:3px 11px;margin:0 6px 6px 0;font-size:12.5px;color:var(--navy);font-weight:700}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+  main{padding:24px 0 80px;flex:1 0 auto}
+  section.view{display:none}
+  section.view.active{display:block}
+  h2.mod{font-size:22px;font-weight:900;color:var(--navy);margin:30px 0 8px;padding-bottom:8px;border-bottom:3px solid var(--gold)}
+  h3{font-size:17px;font-weight:700;margin:18px 0 4px;color:var(--blue)}
+  p{margin:8px 0}
+  .muted{color:var(--muted)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:14px 0;box-shadow:0 1px 3px rgba(0,39,84,.05)}
+  .tip{background:var(--good-bg);border:1px solid #bfe0cd;border-left:4px solid var(--good);border-radius:6px;padding:10px 14px;margin:12px 0;font-size:14px}
+  .warn{background:var(--warn-bg);border:1px solid #ecd9a6;border-left:4px solid var(--warn);border-radius:6px;padding:10px 14px;margin:12px 0;font-size:14px}
+  .no{background:var(--bad-bg);border:1px solid #f0c5bf;border-left:4px solid var(--bad);border-radius:6px;padding:10px 14px;margin:12px 0;font-size:14px}
+  ul{margin:8px 0 8px 4px;padding-left:20px}
+  li{margin:4px 0}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:#2a2d55;color:#eef0fb;font-weight:700}
+  tr:nth-child(even) td{background:var(--panel2)}
+  .casetitle{font-weight:900;color:var(--blue)}
+  code,.term{background:var(--chip);padding:1px 6px;border-radius:4px;font-size:90%}
+  /* Flashcards */
+  .fc-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 16px}
+  select,.btn{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:9px 14px;font-size:14px;font-family:inherit;cursor:pointer}
+  .btn{font-weight:700}
+  .btn:hover{border-color:var(--blue);color:var(--blue)}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+  .btn.primary:hover{background:var(--blue-d);color:#fff}
+  .flashcard{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:10px;min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;padding:32px 28px;cursor:pointer;user-select:none;transition:.12s;font-size:18px;box-shadow:0 2px 8px rgba(0,39,84,.07)}
+  .flashcard:hover{box-shadow:0 4px 14px rgba(0,39,84,.12)}
+  .flashcard .label{position:absolute;top:14px;left:18px;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.5px}
+  .fc-shell{position:relative}
+  .fc-counter{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
+  /* Quiz */
+  .quiz-setup{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .q{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:14px 0;box-shadow:0 1px 3px rgba(0,39,84,.05)}
+  .q .qnum{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.5px}
+  .q .qtype{float:right;font-size:11px;color:#fff;background:var(--blue);padding:3px 9px;border-radius:999px;font-weight:700}
+  .q .qtext{font-size:16px;margin:6px 0 12px;font-weight:700;color:var(--navy)}
+  .opt{display:block;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:7px 0;cursor:pointer;transition:.1s}
+  .opt:hover{border-color:var(--blue);background:#30356a}
+  .opt input{margin-right:9px}
+  .opt.correct{background:var(--good-bg);border-color:var(--good)}
+  .opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+  input[type=text].fill{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:10px 12px;font-size:15px;font-family:inherit}
+  input[type=text].fill:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,84,147,.15)}
+  .feedback{margin-top:10px;font-size:14px;padding:10px 12px;border-radius:6px;display:none}
+  .feedback.show{display:block}
+  .feedback.ok{background:var(--good-bg);border:1px solid var(--good)}
+  .feedback.err{background:var(--bad-bg);border:1px solid var(--bad)}
+  .reveal{font-size:14px;color:var(--muted);margin-top:6px}
+  .scorebar{position:sticky;bottom:0;background:var(--panel);border-top:2px solid var(--navy);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 -2px 8px rgba(0,39,84,.08)}
+  .scorebar .s{font-weight:900;color:var(--navy)}
+  .result{text-align:center;padding:30px 16px}
+  .result .big{font-size:52px;font-weight:900;color:var(--blue)}
+  .bar{height:12px;background:var(--chip);border-radius:999px;overflow:hidden;margin:14px 0}
+  .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--good))}
+  .hidden{display:none!important}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:26px 16px;border-top:1px solid var(--line);margin-top:40px;background:var(--panel)}
+  a{color:var(--blue)}
+  .selfgrade{display:flex;gap:8px;margin-top:8px}
+  .selfgrade .btn{flex:1;text-align:center}
+  /* Learn mode */
+  .learn-top{margin:6px 0 4px}
+  .learn-progress{height:12px;background:var(--chip);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-bottom:10px}
+  .learn-progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--good));transition:width .35s ease}
+  .learn-buckets{display:flex;flex-wrap:wrap;gap:8px;font-size:12.5px}
+  .learn-buckets .bucket{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:700;color:var(--muted)}
+  .learn-buckets .bucket b{margin-left:5px;color:var(--ink)}
+  .learn-buckets .learning b{color:var(--gold)} .learn-buckets .mastered b{color:var(--good)}
+  .learn-q{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .learn-q .learn-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.5px;color:#fff;background:var(--blue);padding:3px 10px;border-radius:999px;margin-bottom:10px}
+  .learn-q .learn-tag.recall{background:var(--gold);color:#3a2f00}
+  .learn-q .learn-tag.mastered{background:var(--good);color:#04240f}
+  .learn-q .prompt{font-size:18px;font-weight:700;color:var(--ink);margin:2px 0 14px;line-height:1.4}
+  .learn-q .learn-mod{font-size:11.5px;color:var(--muted);font-weight:700;float:right}
+  .learn-continue{margin-top:14px}
+  .learn-hint{font-size:13px;color:var(--muted);margin-top:8px}
+  .learn-summary-card{text-align:center;padding:28px 18px}
+  .learn-summary-card .big{font-size:40px;font-weight:900;color:var(--blue)}
+  .learn-summary-card .ring{font-size:15px;color:var(--ink);margin:6px 0 14px}
+  /* Case-matching game */
+  .match-stats{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 14px}
+  .match-stats .stat{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;color:var(--ink)}
+  .match-stats .stat b{color:var(--gold)}
+  .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .match-col h4{margin:0 0 8px;font-size:13px;letter-spacing:.5px;color:var(--muted);text-transform:uppercase}
+  .match-item{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px;padding:11px 13px;margin:0 0 9px;cursor:pointer;transition:.12s;font-size:14px;line-height:1.45}
+  .match-item.principle{border-left-color:var(--gold)}
+  .match-item:hover{border-color:var(--blue);background:#30356a}
+  .match-item.selected{background:#30356a;border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,205,31,.4)}
+  .match-item.matched{background:var(--good-bg);border-color:var(--good);border-left-color:var(--good);color:#8ef0bd;cursor:default;opacity:.75}
+  .match-item.flash-wrong{background:var(--bad-bg);border-color:var(--bad);border-left-color:var(--bad)}
+  .match-done{text-align:center;padding:24px 16px;background:var(--good-bg);border:1px solid var(--good);border-radius:10px;margin-top:14px}
+  .match-done .big{font-size:34px;font-weight:900;color:#8ef0bd}
+  @media(max-width:640px){.match-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="brand">
+  <div class="row">
+    <span class="course-line">Summer 2026 COM 402 A03 · Test #2 Study Pack</span>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="inner">
+    <button class="tab-btn active" data-view="notes">📖 Study Notes</button>
+    <button class="tab-btn" data-view="cards">🃏 Flashcards</button>
+    <button class="tab-btn" data-view="quiz">📝 Learn</button>
+    <button class="tab-btn" data-view="match">🧩 Match Cases</button>
+    <button class="tab-btn" data-view="cheat">⚡ Quick Cheat Sheet</button>
+  </div>
+</nav>
+
+<div class="crumbs">
+  <div class="row">
+    Table of Contents <span class="sep">›</span>
+    <span class="here">Modules 6–9</span> <span class="sep">›</span>
+    COM 402 — Test #2 Study Pack
+  </div>
+  <div class="meta-strip">
+    <span class="pill">📚 Modules 6–9: Employment · Torts · IP · Restrictive Covenants</span>
+    <span class="pill">🔒 Closed book</span>
+    <span class="pill">✍️ T/F · Fill-in · MC · Short answer</span>
+    <span class="pill">⚖️ Cases: Matthews · Donoghue · Whitmill · Shafron · Burgess</span>
+  </div>
+</div>
+
+<main class="wrap">
+
+<!-- ===================== NOTES ===================== -->
+<section class="view active" id="view-notes">
+  <p class="muted">Learn the <b>elements</b> of each doctrine (T/F and MC questions flip on one missing element) and the <b>definitions</b> cold (short answer rewards exact terminology). Each case has a one-line <b>principle</b> — that's what gets tested.</p>
+
+  <h2 class="mod">Module 6 — Employment</h2>
+  <div class="card">
+    <h3>What employment law is — and why it's risk management</h3>
+    <p>The law governing the <b>employer–employee relationship</b>: a <b>mix of statute, common law, and contract</b>, <b>mostly provincial</b>. The courts take a <b>protective approach</b> because of the <b>power imbalance</b> between employer and employee. For business it is fundamentally <b>risk management</b> — most disputes arise not from bad intent but because managers <b>misunderstood their obligations</b> or assumed a common practice was legal ("that's the way it's always been done"). Disputes are <b>expensive, slow, and reputationally damaging</b>, and <b>termination decisions can trigger liability even when the employee performed poorly or the business genuinely needs to restructure</b>. That is why HR policies, documentation, and early legal advice matter.</p>
+
+    <h3>Four sources (they operate at the same time)</h3>
+    <ul>
+      <li><b>Employment standards legislation</b> — the statutory <b>floor</b> (minimum wage, vacation pay).</li>
+      <li><b>Human rights legislation</b> — protection from discrimination + duty to accommodate.</li>
+      <li><b>Common law</b> — judge-made rules that <b>fill the gaps</b>, most importantly <b>reasonable notice</b>.</li>
+      <li><b>The employment contract</b> — sits <b>on top</b> of the others but does <b>not override</b> them.</li>
+    </ul>
+    <div class="warn">⚠️ A contract term that violates an employment standard or human rights law is <b>unenforceable, even if both parties agreed to it</b>. (Agreeing to work for $10/hr below minimum wage is void — <b>consent does not cure illegality</b>.) This layered structure surprises managers who expect the written contract to always win.</div>
+
+    <h3>Jurisdiction: provincial vs. federal</h3>
+    <p><b>~90% of employment is provincial.</b> <b>Federal</b> jurisdiction is limited to specific industries: <b>banks, airlines, telecom, and interprovincial transport</b>. It matters because each province has its own standards legislation, human rights code, and case law (e.g., minimum wage differs by province).</p>
+
+    <h3>Employee vs. independent contractor</h3>
+    <p>Courts look at the <b>actual working relationship, not the label</b> — calling something an "independent contractor agreement" does not make it one. Employers often <b>prefer contractors</b> (no source deductions, fewer rules), so most misclassification runs that direction. Key indicia:</p>
+    <table>
+      <tr><th>Factor</th><th>Points to EMPLOYEE</th><th>Points to CONTRACTOR</th></tr>
+      <tr><td>Control</td><td>Employer controls how/when work is done</td><td>Worker controls their own work</td></tr>
+      <tr><td>Tools</td><td>Employer owns tools (car, phone, laptop)</td><td>Worker owns their own tools</td></tr>
+      <tr><td>Profit / loss</td><td>Just earns a wage</td><td>Can profit or suffer a loss</td></tr>
+      <tr><td>Integration</td><td>Replaceable / integrated into business</td><td>Novel or uniquely skilled</td></tr>
+      <tr><td>Exclusivity</td><td>Can only work for this employer</td><td>Free to work for others</td></tr>
+    </table>
+    <p class="muted"><b>How</b> the work is done matters more than <b>when</b>. It is rarely a smoking gun — factors point both ways, so weigh them as a whole. (Working from home is now a weak indicator.)</p>
+    <p><b>Why classification matters:</b> it determines access to <b>almost all</b> protections — minimum standards, reasonable notice, and human rights all go to <b>employees</b>. Misclassification exposes the business to <b>retroactive wages, overtime, vacation pay, and tax liabilities</b>. Courts <b>do not excuse</b> misclassification just because both parties agreed or it was industry-standard.</p>
+    <div class="tip">⚖️ <b>Uber v. Heller (2020 SCC):</b> UberEats driver David Heller's contract called him a contractor; he argued he was an <b>employee</b> (owed vacation/minimum wage/overtime) — Uber controlled pricing, work access (the algorithm), performance (ratings), and discipline (deactivation). The <b>employee-vs-contractor question was never decided</b>: the case turned on the <b>arbitration clause</b> requiring arbitration in the <b>Netherlands at ~$15,000 upfront</b>. The SCC held that clause <b>unconscionable</b> and invalid, so Canadian courts had jurisdiction. (Note Uber's motive: contractors avoid ESA rules and shield it from <b>vicarious liability</b> for drivers' torts.)</div>
+
+    <h3>The floor: employment standards</h3>
+    <p><b>Minimum protections that cannot be waived</b> — a floor, not a ceiling. Employers may offer <b>better</b> terms but never <b>worse</b>, even with consent. Key standards: <b>minimum wage</b>; <b>hours of work &amp; overtime</b> (generally 40/week; <b>1.5× pay past 8 hours/day</b>); <b>vacation pay</b> (~4–6% if no paid vacation); <b>statutory holidays</b>; and <b>statutory leaves</b> (e.g., parental). These apply <b>automatically</b> — they need not be in the contract, and <b>ignorance of the law is no defence</b>.</p>
+
+    <h3>Human rights in employment</h3>
+    <p>Prohibits <b>discrimination</b> in hiring, employment, and termination on <b>protected grounds</b> — and requires <b>no proof of intent</b> (a discriminatory <b>effect</b> is enough). A dismissal can be lawful under the ESA yet still create <b>human rights liability</b>. The main mechanism is the <b>duty to accommodate</b> up to the point of <b>undue hardship</b> — a <b>high threshold</b> requiring <b>real difficulty, not mere inconvenience or preference</b>. Courts weigh <b>cost, health/safety risk, impact on operations, and impact on other employees</b>; the employer must document its accommodation efforts.</p>
+    <table>
+      <tr><th>Scenario</th><th>Result</th></tr>
+      <tr><td>Anxiety disorder → 10am start instead of 9am, same hours, deadline-based work; employer cites "team culture"</td><td><b>Must accommodate</b> — minimal cost, no real disruption; culture alone ≠ hardship.</td></tr>
+      <tr><td>Airline mechanic with sudden-loss-of-consciousness condition wants no restrictions</td><td><b>Undue hardship</b> — genuine public safety risk; no duty to accommodate as-is.</td></tr>
+      <tr><td>6-staff restaurant, short lease, thin margins, asked to install a $150k elevator</td><td><b>Undue hardship</b> — cost is huge <i>relative to the size of the employer</i>.</td></tr>
+    </table>
+
+    <h3>Workplace safety (OHS)</h3>
+    <p>Employers must provide a <b>safe workplace</b> under occupational health &amp; safety law. These duties <b>cannot be delegated or waived</b> — an employee can't "opt out" of a safety device. Employees have the right to <b>know</b> about hazards, <b>participate</b> in safety processes, and <b>refuse unsafe work</b>. <b>Supervisors and managers can face personal liability and fines.</b> Safety is a <b>governance</b> issue, not just operational.</p>
+
+    <h3>The employment contract</h3>
+    <p>May be <b>written or oral</b>. Courts can <b>imply terms</b> even when the contract is silent (e.g., the duty to give reasonable notice). <b>Policies and handbooks</b> become part of the contract if properly incorporated (best practice: state that the employee must comply with the operations manual as amended on notice). Key terms: compensation, duties, and <b>termination clauses</b> — the <b>most litigated</b> term, which must be <b>clear and ESA-compliant</b>. <b>Any ambiguity is read against the employer.</b></p>
+
+    <h3>Three ways employment ends</h3>
+    <p><b>1 — Termination for cause.</b> <b>Very high threshold</b>: serious misconduct <b>or</b> a documented <b>pattern</b> of behaviour that undermines the relationship (one late arrival or one hand in the till usually isn't enough; sharing confidential info with a competitor can be). The <b>best tool is documentation</b> — a strong paper file of each incident, the response, and what the employee was told to fix. If cause is proven, the employer owes <b>no notice or pay</b>. <b>Proportionality matters.</b></p>
+    <p><b>2 — Termination without cause.</b> There is <b>no such thing as "wrongful termination"</b> at law — all termination is rightful, and an employer may terminate <b>anyone for any (non-discriminatory) reason</b>. But without cause the employer must give <b>notice</b> (keep working through the period) <b>or pay in lieu</b> (stop working, keep getting paid), being <b>statutory minimums + possible common law notice</b>.</p>
+    <p><b>3 — Constructive dismissal ("quiet firing").</b> The employer <b>forces the employee out</b> or <b>unilaterally changes a fundamental term</b>; the law treats it as an <b>employer-initiated dismissal</b>, so the employee gets the same notice/pay and protections as if fired. Triggers: <b>compensation</b> (pay/bonus/commission cuts, salary→hourly, killing an incentive plan, changing pay frequency), <b>duties</b> (stripped responsibilities, reassignment, loss of authority), and <b>dignity</b> (demotion, loss of a leadership role, <b>being made to report to a former subordinate</b>, harassment/humiliation).</p>
+    <div class="tip">💡 <b>Two pieces of the professor's advice:</b> (1) If you're terminated <b>without cause</b>, don't accept the first offer — it will usually be only the <b>statutory minimum</b>; you're likely owed much more at common law. (2) If you feel forced to quit but fear being fired tomorrow, <b>wait</b> — if they fire you, you get notice/pay; if you quit, you get nothing (unless it's constructive dismissal).</div>
+
+    <h3>Reasonable notice — the Bardal factors</h3>
+    <p>Common law notice reflects the time an employee reasonably needs to find <b>comparable</b> work, set by the <b>Bardal factors</b>: <b>length of service, age, position (character of employment), and availability of similar employment</b>. Older + long-serving + senior + hard-to-replace = <b>longer</b> notice.</p>
+    <table>
+      <tr><th></th><th>Statutory minimum</th><th>Common law</th></tr>
+      <tr><td>Rough rule</td><td>~<b>1 week per year</b>, up to <b>8 weeks</b></td><td>up to ~<b>1 month per year</b>, up to ~<b>24 months</b></td></tr>
+    </table>
+    <p class="muted">Mitigation modifies this: the employee must make <b>reasonable efforts to find new work</b>; earnings during the notice period <b>reduce</b> damages; the <b>employer bears the burden</b> of proving a failure to mitigate.</p>
+
+    <h3>Case</h3>
+    <p><span class="casetitle">Matthews v. Ocean Nutrition Canada Ltd. (2020 SCC 26)</span> — Matthews, an experienced chemist in senior roles since 1997, was enrolled in a <b>Long-Term Incentive Plan (LTIP)</b> that paid out on a <b>sale of the company</b>. From 2007 new management <b>marginalized him, limited his duties, and lied to him</b> (a <b>constructive dismissal</b>); he left in <b>2011</b>, and <b>13 months later</b> Ocean was sold for <b>$540M</b>. Ocean argued he wasn't employed at the sale, so no LTIP. <b>Held (SCC):</b> reasonable notice was <b>15 months</b>; since the sale fell <b>within</b> that period, he was entitled to the LTIP payment, and the exclusion language was <b>not clear enough</b> to remove it. <i>Principle: a terminated employee is entitled to the bonuses and entitlements they <b>would have earned during the reasonable notice period</b> — you cannot dodge a bonus by timing the termination just before it vests (e.g., firing a realtor the day before a quarterly bonus).</i></p>
+    <div class="tip">🧭 <b>The Matthews two-step test:</b> (1) Would the employee have been entitled to the bonus/benefit as part of compensation <b>during the reasonable notice period</b>? (2) If so, do the plan's terms <b>unambiguously</b> take away or limit that common-law right?</div>
+
+    <h3>Key takeaways for management</h3>
+    <p>Employment law rewards <b>careful process, documentation, and proportional decisions</b>; <b>contracts are important but not absolute</b> (a name doesn't control substance); courts <b>intervene where power imbalances are exploited or statutory protections ignored</b>; and <b>most disputes are preventable</b> with thoughtful management and early legal advice.</p>
+  </div>
+
+  <h2 class="mod">Module 7 — Torts</h2>
+  <div class="card">
+    <h3>What is a tort?</h3>
+    <p>A <b>civil wrong (other than breach of contract)</b> that causes harm and gives rise to liability. Contrast a <b>crime</b> (a public wrong prosecuted by the state, punished) and a <b>breach of contract</b> (breach of an agreed obligation). Two general types: <b>intentional</b> and <b>unintentional</b> torts.</p>
+
+    <h3>Unintentional torts: negligence</h3>
+    <p>Negligence deals with <b>inadvertent conduct causing injury or damage</b>. It requires <b>four elements</b> — miss one and the claim fails:</p>
+    <ol>
+      <li>A <b>duty of care</b> exists</li>
+      <li><b>Breach</b> of the standard of care</li>
+      <li><b>Causation</b></li>
+      <li><b>Damages</b></li>
+    </ol>
+
+    <h3>1. Duty of care</h3>
+    <p>A <b>legal obligation to take reasonable care to avoid causing foreseeable harm to others.</b> Defined by the <b>neighbour principle</b>: you must take reasonable care to avoid acts you can reasonably foresee would injure your "neighbour" — persons <b>so closely and directly affected</b> that you ought reasonably to have them in contemplation.</p>
+    <h3>2. Standard of care</h3>
+    <p>What a <b>reasonable person</b> would have done in the same circumstances — <b>objective, contextual, and evolving</b>; prudent, cautious, and responsive to foreseeable risk. The reasonable person is a <b>legal fiction</b>.</p>
+    <h3>3. Causation</h3>
+    <p>Even with a duty and a breach, there is <b>no liability</b> if the breach did not <b>cause</b> the plaintiff's damages. Apply the <b>"but for" test</b>: but for the defendant's conduct, would the harm have occurred? <b>Bad conduct alone is not enough.</b></p>
+    <h3>4. Damages</h3>
+    <p>The plaintiff must suffer <b>legally recognizable damage</b>. Damages are <b>compensatory</b>, and only rarely <b>punitive</b> in Canada.</p>
+
+    <h3>Vicarious liability</h3>
+    <p>An <b>employer is liable</b> for an employee's tort where it is <b>closely connected to the employment</b>. Modern examples: delivery-driver accidents (Amazon, gig platforms), workplace assault, and employee phishing errors leading to a breach.</p>
+
+    <h3>Intentional (mostly economic) torts</h3>
+    <ul>
+      <li><b>Defamation / libel / slander</b> — <b>libel</b> is defamation in a <b>permanent form</b> (written); <b>slander</b> is <b>transient</b> (spoken). Defences include <b>truth (justification), fair comment, privilege, and responsible communication</b>.</li>
+      <li><b>Cyber torts</b> — negligence (data breach), <b>intrusion upon seclusion</b>, online defamation (e.g., Equifax, Facebook privacy litigation).</li>
+      <li><b>Negligent misrepresentation</b> — liability for <b>careless statements causing reliance</b> (e.g., a startup inflating user numbers, ESG overstatements, crypto-platform representations).</li>
+      <li><b>Inducing breach of contract</b> and <b>tortious interference</b> — economic torts targeting business relationships.</li>
+    </ul>
+
+    <h3>AI &amp; algorithmic harm</h3>
+    <p>Emerging liability for <b>algorithmic discrimination, automated-decision harm, and informational/reputational harm</b>. Risk is managed through insurance: <b>general liability, D&amp;O, errors &amp; omissions, product, and cyber</b>.</p>
+
+    <h3>Case</h3>
+    <p><span class="casetitle">Donoghue v. Stevenson [1932] AC 562 (HL)</span> — Mrs. Donoghue drank ginger beer, bought for her by a friend, from an <b>opaque bottle</b> that contained a <b>decomposed snail</b>; she suffered shock and gastroenteritis. She had <b>no contract</b> with the manufacturer. <b>Held:</b> the manufacturer owed her a <b>duty of care</b> as the ultimate consumer. <i>Principle: the foundation of the modern law of negligence and the <b>neighbour principle</b> — a manufacturer owes a duty of care to the <b>ultimate consumer</b> of its product.</i></p>
+  </div>
+
+  <h2 class="mod">Module 8 — Intellectual Property</h2>
+  <div class="card">
+    <h3>Why IP matters — economic power in the marketplace</h3>
+    <p>IP protects <b>intangible creations</b> and is really about <b>economic power</b>. It's why Supreme sells a $90 t-shirt when a generic one is $12 (<b>trademark</b>/brand equity), why pharma can charge high prices (<b>patent</b> exclusivity), and why Disney guards its characters (<b>copyright + trademark</b>). IP <b>creates barriers to entry, protects profit margins, raises company valuation, and generates licensing revenue.</b></p>
+    <p>IP rights are <b>state-created monopolies</b> — they don't exist naturally, <b>except copyright</b> (which arises automatically). So the law <b>balances competing interests</b>: incentivize innovation, encourage disclosure, protect consumer confidence, and preserve competition. <b>Too much protection = anti-competitive</b> (imagine patenting "the t-shirt"); <b>too little = underinvestment</b> (no incentive to spend billions developing drugs). The four business types: <b>copyright, trademarks, patents, and confidential information.</b></p>
+
+    <h3>1. Copyright</h3>
+    <p>Protects <b>original literary, artistic, musical, and dramatic works</b> — books, songs, films, plays, <b>software code</b>, marketing materials, websites, architectural plans. It <b>arises automatically on creation</b> (no registration needed), but <b>registering (©) gives evidence of your creation date</b>, which helps prove infringement later. Duration: <b>life of the author + 70 years</b>, then it enters the <b>public domain</b>. Copyright = the right to approve or disapprove others <b>copying/using</b> the work.</p>
+    <table>
+      <tr><th>Three requirements</th><th>Does NOT protect</th></tr>
+      <tr><td><b>Originality</b> — <i>skill and judgment</i> (per the SCC)<br><b>Fixation</b> — captured in a stable/tangible medium<br>An <b>author</b> — courts require a <i>human</i> author</td><td>Protects the <b>expression</b>, not the <b>idea</b>: ideas, facts, functional concepts, short phrases, general themes. (Anyone can write about "a detective in Vancouver" or "a wizard at a magic school" — but not copy your dialogue, structure, scenes, or characters.)</td></tr>
+    </table>
+    <p><b>Business issues:</b> works an <b>employee</b> creates connected to the job belong to the <b>employer</b> (even after hours, especially if employer devices were used). But an <b>independent contractor owns what they create</b> unless they <b>assign</b> it — startups forget this and find in an acquisition that they <b>don't own their own code</b> ("you can't sell what you don't own"), which derails deals.</p>
+    <p><b>Infringement = copying a <i>substantial part</i></b> — assessed <b>qualitatively</b>, not by percentage; copying <b>the "heart" of the work</b> can be enough (far less than 51%). <b>Defences (Canada):</b> <b>fair dealing</b> (private study, criticism, news reporting — e.g., clips in a movie review), <b>satire/parody</b> (e.g., <i>Honest Trailers</i>), and the <b>user-generated content ("YouTube/TikTok") exception</b> (mashups/memes — must be <b>non-commercial, legally acquired, and attributed</b>).</p>
+    <p><b>Remedies:</b> <b>injunctions</b>, <b>accounting of profits</b> (disgorge what you earned), and <b>statutory damages</b> (<b>$750–$30,000 per use</b>, with <b>no need to prove actual loss</b> — photo aggregators use this: one lifted website image can produce a $30k-per-use demand).</p>
+    <div class="tip">🤖 <b>AI &amp; copyright:</b> Canada requires a <b>human author exercising skill and judgment</b>. A purely AI-generated work may have <b>no copyright at all</b> — falling into the <b>public domain immediately</b> (not life + 70), so a marketing team generating assets purely by AI <b>may own nothing</b>. Think of a <b>spectrum</b>: minimal prompt = <b>weak</b> claim; detailed prompt + human editing/refinement = <b>stronger</b>; AI used as a <b>tool</b> (like Photoshop) = <b>strongest</b>. The test: <b>did a human meaningfully shape the output?</b> (Separate issue: LLMs <b>training on copyrighted datasets</b> — huge ongoing litigation.)</div>
+    <p class="muted"><b>Two examples the professor used:</b> <b>Whitmill v. Warner Bros.</b> (the tattoo case, below) and <b>"The Pitt"</b> — the estate of <i>ER</i> creator Michael Crichton sued Warner Bros. (2024), alleging <i>The Pitt</i> is a disguised <b>ER derivative</b> made without consent (a "frozen rights"/approval clause), by the <b>same creative team and lead actor</b>, after they'd sought an ER reboot; they moved it Chicago→Pittsburgh and called it new. Illustrates <b>derivative works</b> and approval clauses.</p>
+
+    <h3>2. Trademarks</h3>
+    <p>A <b>name, slogan, or logo that identifies the <i>source</i> of goods or services</b> (Apple's logo, Nike's "Just Do It," McDonald's arches). Common-law protection on <b>use (™)</b>; <b>registration (®)</b> is superior. It's about <b>marketplace integrity and consumer protection</b>, not creativity — it protects <b>goodwill</b> and prevents <b>passing off</b>.</p>
+    <p><b>Not registrable:</b> <b>vulgar</b> marks (the "IFUX" story), <b>disparaging</b> marks (Washington "Redskins" → Commanders), and <b>misdescriptive/geographic</b> terms (you can't call sparkling wine "Champagne" unless it's from Champagne, France).</p>
+    <p><b>Infringement test = likelihood of confusion:</b> would the two marks, in the same area, lead a <b>reasonable person</b> to think the goods come from the <b>same source</b>? Courts weigh <b>degree of resemblance</b> (appearance, <b>sound</b>, ideas suggested), <b>inherent distinctiveness</b> (coined/fanciful marks are stronger than descriptive ones), and <b>length of use / prior coexistence</b>. (In <i>Burger Crush</i> vs. <i>Crush Burger</i>, the point was that "crush burger" describes a <b>type</b> of burger while "burger crush" suggests an <b>emotion</b> — different ideas, so no confusion.) In <b>Disney v. West Edmonton Mall</b>, Disney forced "Fantasyland" theme park → "Galaxyland," but <b>couldn't</b> touch the Fantasyland <b>hotel</b> — protection extends only to what you actually <b>use the mark with</b>.</p>
+    <p><b>Parody / no-confusion examples:</b> <b>Louis Vuitton v. Haute Diggity Dog</b> — the "<b>Chewy Vuitton</b>" dog toy was a <b>parody</b> and no one would confuse a $6–10k boutique bag with a $2–5 PetSmart toy → <b>no infringement</b>. <b>Canada Goose v. Sears</b> (shoulder-patch look-alike parka) → <b>settled</b>. <b>Lululemon</b> cleverly <b>trademarked the phrase "Lululemon dupes,"</b> letting it shut down ads, TikToks, and even <b>invisible meta tags</b> that use it.</p>
+    <div class="warn">🧨 <b>Dilution / genericide — you must police your mark or lose it.</b> If a brand name becomes the generic word for the product, protection is lost. Casualties and near-casualties: <b>escalator</b> and <b>dumpster</b> (lost), and <b>Kleenex, ChapStick, Band-Aid, Xerox, Photoshop</b> (fiercely policed — Adobe sends cease-and-desists insisting you say "edited using Adobe Photoshop software," never "photoshopped").</div>
+    <p class="muted">Online issues: <b>keyword advertising, meta tags, domain names/squatting, influencer misuse</b>. Trademarks are <b>national in scope</b>, so cross-border enforcement is hard.</p>
+    <div class="warn">📌 The course slides say trademark registration lasts <b>15 years</b> and is renewable — <b>use the course figure on the exam</b>. (For reference, the <i>Trademarks Act</i> moved to a 10-year term in 2019; go with your class material.)</div>
+
+    <h3>3. Patents</h3>
+    <p>A <b>20-year government-granted monopoly</b> to <b>make, use, or sell</b> an invention, given <b>in exchange for public disclosure</b> — enough time to recoup R&amp;D (critical for costly drugs). <b>Evergreening</b> extends this via secondary patents on tweaks (new dose, coating, formulation — e.g., aspirin variants) to hold off generics. The <b>Dyson</b> story shows the strategy: 5,000+ prototypes of bagless <b>cyclone</b> tech, patented; incumbents (Hoover) wouldn't license because bagged vacuums were profitable, so Dyson started his own company and his <b>patent portfolio</b> (a temporary tech monopoly) let him block copycats and build a premium brand.</p>
+    <table>
+      <tr><th>Three requirements</th><th>Cannot be patented</th></tr>
+      <tr><td><b>Novel</b> — genuinely new<br><b>Non-obvious</b> — an inventive step (not obvious to a trained person in the field)<br><b>Useful</b> — actually works &amp; has practical application (not merely ornamental)</td><td><b>Abstract ideas / scientific principles</b> (Newton's gravity, E=mc², a compound-interest formula) — but you <i>can</i> patent an <b>application</b> (a machine using electromagnetism). <b>Methods of medical treatment</b> (a drug compound is patentable; a surgical <b>method</b> isn't). <b>Business methods</b> (e.g., a faster plane-boarding order) unless tied to a concrete <b>technological</b> implementation.</td></tr>
+    </table>
+    <p><b>Strategic uses:</b> <b>defensive</b> (block copying — vital in pharma/biotech), <b>licensing revenue</b> (universities; <b>NTP v. BlackBerry</b> — NTP made nothing, just owned and licensed wireless-email patents), <b>cross-licensing bargaining chips</b> (smartphone portfolios), and <b>higher valuation</b> (investors love patent portfolios). <b>Downsides:</b> very <b>expensive and slow</b> ($100k+ and years, vs. ~$3–5k for a trademark, ~$hundreds for copyright), <b>public disclosure</b> lets rivals reverse-engineer, and <b>enforcement is brutally costly</b> (expert opinions can cost more than the lawyers). <b>Patent trolls / NPEs</b> own patents solely to sue infringers.</p>
+
+    <h3>4. Confidential information</h3>
+    <p>Often called the "weakest" IP, but arguably the <b>easiest</b> — no application, novelty, or registration hoops; you can create it just by treating information as confidential. The trade-off: it gives <b>no true monopoly</b>, only protection against <b>misuse or disclosure</b>. <b>Four low-threshold requirements:</b> <b>commercial value</b> (needn't be substantial), <b>not in the public domain</b>, <b>reasonably protected</b>, and <b>communicated in confidence</b> (easiest signal: literally label it <b>"Confidential."</b>). Unlike other IP, it can <b>last indefinitely</b>.</p>
+    <p>Examples: ideas, data, <b>customer/supplier lists</b>, business operations, blueprints, processes, financials, business plans, recipes. <b>KFC</b> splits its spice blend between two companies so neither knows the whole recipe; <b>Coca-Cola's</b> vault is mostly marketing (the formula's been reverse-engineered, but the brand still wins). <b>Best practices:</b> label it, use <b>NDAs</b>, be <b>active</b> in protecting it, and <b>limit access to those who "need to know"</b> (typically just professional advisers — your accountant and lawyer).</p>
+
+    <h3>Featured case</h3>
+    <p><span class="casetitle">Whitmill v. Warner Bros. Entertainment Inc. (2011, US Dist. Ct., E.D. Missouri)</span> — Tattoo artist <b>Victor Whitmill</b> designed and owned the copyright in <b>Mike Tyson's distinctive facial tattoo</b> (art is owned by its creator; a tattoo is art, so the artist owns the design <b>even on someone's body</b>). Warner Bros. reproduced it on another character in <b>The Hangover Part II</b> and its ads without permission. Warner Bros. claimed <b>parody/satire</b>, but the judge said <b>no</b> — the tattoo was <b>reproduced exactly</b>, with no commentary. Whitmill sought an <b>injunction to block the film's release</b>; the matter <b>settled</b> because the movie was weeks away and digitally removing the tattoo from every scene would have been ruinously costly. <i>Principle: original tattoo designs are copyrightable and copying them can infringe — Tyson owns his <b>body</b> but not the <b>IP</b> in the image. Practical tip: get a <b>waiver, release, or copyright assignment</b> for a tattoo before appearing on camera.</i></p>
+  </div>
+
+  <h2 class="mod">Module 9 — Restrictive Covenants</h2>
+  <div class="card">
+    <h3>What they are &amp; why they matter</h3>
+    <p><b>Restrictive covenants (RCs)</b> are clauses restricting a party's future activity — usually after employment or a sale. They are treated as <b>restraints of trade</b>: presumptively <b>suspect and unenforceable</b>, and must be <b>justified</b>. <b>Context matters</b>, and enforceability is about <b>reasonableness and clarity</b>.</p>
+    <p><b>Where you see them:</b> employment (offer, promotion, exit package); contractor/consulting agreements; <b>sale of a business</b>; franchise, partnership, and shareholder/exit agreements.</p>
+
+    <h3>The core types (least → most restrictive)</h3>
+    <table>
+      <tr><th>Type</th><th>Nickname</th><th>Notes</th></tr>
+      <tr><td><b>Confidentiality / IP</b></td><td>"the one courts like"</td><td>Protects core interests <b>without banning work</b>; often preferred over broad restraints.</td></tr>
+      <tr><td><b>Non-solicitation (clients)</b></td><td>"the workhorse"</td><td>Bans initiating contact to win defined clients; more defensible than a non-compete. <b>Definitions are everything.</b></td></tr>
+      <tr><td><b>Non-poaching (employees)</b></td><td>"kinda can't do anymore"</td><td>A type of non-solicitation barring hiring away current employees; increasingly <b>not enforceable</b>.</td></tr>
+      <tr><td><b>Non-dealing / non-acceptance</b></td><td>"the weird rare one"</td><td>Bans dealing <b>even if the client approaches you</b>; must be especially well-justified.</td></tr>
+      <tr><td><b>Non-competition</b></td><td>"the nuclear option"</td><td>Bans working in/owning/operating a competing business; <b>hardest to enforce</b>, needs narrow drafting.</td></tr>
+    </table>
+
+    <h3>Context: two levels of deference</h3>
+    <p><b>Employment</b> = power imbalance = <b>strict scrutiny</b>. <b>Sale of a business</b> = protecting <b>purchased goodwill</b> = <b>more deference</b>. <b>Always identify which context you are in first.</b></p>
+
+    <h3>Enforceability checklist</h3>
+    <ol>
+      <li><b>Legitimate proprietary interest?</b> — customer relationships/goodwill, confidential info/trade secrets, sometimes specialized training. <b>NOT</b> legitimate: preventing "ordinary" competition.</li>
+      <li><b>Reasonable time limit?</b> — tie it to the business/sales cycle; longer is harder to justify (esp. in employment); sale-of-business supports longer. <b>Rule of thumb ≈ 2 years.</b></li>
+      <li><b>Reasonable scope of activity?</b> — define the "competing business" by specific services/products, tied to the employee's role — <b>not</b> "any business" or "any involvement."</li>
+      <li><b>Reasonable geography / market?</b> — match where the business is actually carried on; territory vs. customer-list models; avoid vague regions.</li>
+      <li><b>Clear / precise language?</b> — the <b>ambiguity rule</b> ("the death knell"): if a key term is unclear, courts <b>won't rewrite it</b>. Draft for certainty at signing.</li>
+    </ol>
+
+    <h3>Severance — why courts won't save you</h3>
+    <p><b>Notional severance ("reading down") is generally not allowed</b> for RCs. <b>Blue-pencil severance</b> is limited and risky (only where the offending part is trivial and clearly separable). <b>Drafting overreach can sink the whole clause.</b></p>
+
+    <h3>Cases</h3>
+    <p><span class="casetitle">Shafron v. KRG Insurance Brokers (Western) Inc. (2009 SCC 6)</span> — Shafron sold his insurance agency and worked under contracts barring him from insurance brokerage in the <b>"Metropolitan City of Vancouver"</b> for three years after leaving. <b>No such entity exists</b> — the term was <b>ambiguous</b>. He later worked in Richmond, BC. <b>Held:</b> the covenant was <b>unenforceable for ambiguity</b>; the Court <b>refused notional severance</b> to make an unreasonable/ambiguous covenant reasonable, and <b>rectification</b> was unavailable. <i>Principle: <b>ambiguity in a restrictive covenant is fatal</b>; courts will not rewrite or read down an unreasonable/ambiguous RC to save it — the party seeking to enforce must draft it <b>clearly and reasonably</b>.</i></p>
+    <p><span class="casetitle">Burgess v. Industrial Frictions &amp; Supply Co. (1987 BCCA)</span> — Burgess, a major shareholder/director/officer, retired and sold his shares for <b>$300,000</b> in yearly $30,000 instalments. <b>Clause 3</b> made each payment <b>conditional</b> on his continuing to conduct himself as a <b>fiduciary</b>; a separate <b>Clause 10</b> was a <b>5-year non-compete</b>. In year six (after the covenant expired) he joined the company's only major competitor and dealt with old customers; the company stopped paying. <b>Held (per McLachlin J.A.):</b> the clauses were not in conflict — Clause 10 was an <b>absolute prohibition</b>, while Clause 3 was <b>not a prohibition but an economic disincentive</b> (breach his fiduciary duty and lose the payment). Even if a restraint, Clause 3 was <b>reasonable</b> given his intimate knowledge of the business, and he <b>breached</b> it by dealing with old customers. <i>Principle: a clause that <b>conditions a benefit</b> on not competing / not breaching a fiduciary duty is an <b>economic disincentive</b>, not an outright restraint of trade — and is more readily enforceable, especially in a <b>sale-of-business</b> context involving an insider.</i></p>
+  </div>
+</section>
+
+<!-- ===================== FLASHCARDS ===================== -->
+<section class="view" id="view-cards">
+  <p class="muted">Read the question, say the answer out loud, then click the card to reveal. Mark whether you knew it — cards you miss go into a <b>"Terms I got wrong"</b> deck you can revisit. Active recall beats rereading.</p>
+  <div class="fc-controls">
+    <select id="fc-module">
+      <option value="all">All modules</option>
+      <option value="6">Module 6 — Employment</option>
+      <option value="7">Module 7 — Torts</option>
+      <option value="8">Module 8 — Intellectual Property</option>
+      <option value="9">Module 9 — Restrictive Covenants</option>
+      <option value="wrong">⚠ Terms I got wrong</option>
+    </select>
+    <button class="btn" id="fc-direction" title="Flip which side shows first">🔃 Question first</button>
+    <button class="btn" id="fc-shuffle">🔀 Shuffle</button>
+    <button class="btn" id="fc-prev">← Prev</button>
+    <button class="btn" id="fc-next">Next →</button>
+    <button class="btn primary" id="fc-review" style="display:none">⚠ Review deck (0)</button>
+    <button class="btn" id="fc-clearwrong" title="Empty the review deck" style="display:none">🧹 Clear</button>
+  </div>
+  <div class="fc-shell">
+    <div class="flashcard" id="flashcard"><span class="label" id="fc-label">QUESTION</span><span id="fc-text">Loading…</span></div>
+  </div>
+  <div class="selfgrade" id="fc-grade" style="display:none;max-width:420px;margin:12px auto 0">
+    <button class="btn" id="fc-knew">✓ I knew it</button>
+    <button class="btn" id="fc-missed">✗ Review later</button>
+  </div>
+  <div class="fc-counter" id="fc-counter"></div>
+  <div class="fc-counter" id="fc-wrongcount" style="font-weight:700;color:var(--bad)"></div>
+</section>
+
+<!-- ===================== QUIZ ===================== -->
+<section class="view" id="view-quiz">
+  <!-- ---- Learn setup ---- -->
+  <div id="learn-start">
+    <div class="card">
+      <h3 style="margin-top:0">Learn mode</h3>
+      <p class="muted">Adaptive practice like Quizlet. <b>New terms start as multiple choice</b>; once you recognize a term, you <b>type the answer</b> (recall). Get a term right twice — recognition, then recall — to <b>master</b> it. Miss one and it drops back and returns sooner. Work through <b>rounds</b> until everything is mastered. Your progress is <b>saved on this device</b>.</p>
+      <div class="quiz-setup">
+        <label>Module:
+          <select id="learn-module">
+            <option value="all">All modules (mixed)</option>
+            <option value="6">Module 6 — Employment</option>
+            <option value="7">Module 7 — Torts</option>
+            <option value="8">Module 8 — Intellectual Property</option>
+            <option value="9">Module 9 — Restrictive Covenants</option>
+          </select>
+        </label>
+        <button class="btn primary" id="learn-start-btn">Start learning →</button>
+        <button class="btn" id="learn-reset">↺ Reset progress</button>
+      </div>
+      <div id="learn-overview" style="margin-top:12px"></div>
+    </div>
+  </div>
+
+  <!-- ---- Learn run ---- -->
+  <div id="learn-run" class="hidden">
+    <div class="learn-top">
+      <div class="learn-progress"><i id="learn-bar"></i></div>
+      <div class="learn-buckets">
+        <span class="bucket new">🔵 Not started <b id="lb-new">0</b></span>
+        <span class="bucket learning">🟡 Still learning <b id="lb-learning">0</b></span>
+        <span class="bucket mastered">🟢 Mastered <b id="lb-mastered">0</b></span>
+        <span class="bucket round">Round <b id="lb-round">1</b></span>
+      </div>
+    </div>
+    <div id="learn-question"></div>
+    <div class="scorebar">
+      <span class="s" id="learn-count">0 / 0 this round</span>
+      <button class="btn" id="learn-exit">⏸ Save &amp; exit</button>
+    </div>
+  </div>
+
+  <!-- ---- Round / completion summary ---- -->
+  <div id="learn-summary" class="hidden"></div>
+</section>
+
+<!-- ===================== MATCH CASES GAME ===================== -->
+<section class="view" id="view-match">
+  <p class="muted">Match each <b>case</b> on the left to its <b>principle</b> on the right. Click a case, then click the principle you think belongs to it. Correct pairs lock in green; wrong tries flash red and count against you. Beat your best time.</p>
+  <div class="fc-controls">
+    <label>Cases per round:
+      <select id="match-count">
+        <option value="5">5</option>
+        <option value="8" selected>8</option>
+        <option value="10">All 10</option>
+      </select>
+    </label>
+    <button class="btn primary" id="match-new">🔀 New game</button>
+  </div>
+  <div class="match-stats">
+    <span class="stat">⏱ Time: <b id="match-time">0:00</b></span>
+    <span class="stat">✅ Matched: <b id="match-found">0</b>/<b id="match-total">0</b></span>
+    <span class="stat">❌ Mistakes: <b id="match-miss">0</b></span>
+  </div>
+  <div class="match-grid">
+    <div class="match-col"><h4>Case</h4><div id="match-cases"></div></div>
+    <div class="match-col"><h4>Principle</h4><div id="match-principles"></div></div>
+  </div>
+  <div id="match-done"></div>
+</section>
+
+<!-- ===================== CHEAT SHEET ===================== -->
+<section class="view" id="view-cheat">
+  <h2 class="mod">Highest-yield distinctions to nail</h2>
+  <div class="card">
+    <ul>
+      <li><b>Employee vs. independent contractor</b> — employees get statutory protections; contractors don't. <b>Substance over form</b>.</li>
+      <li><b>With cause vs. without cause vs. constructive dismissal</b> — high threshold + employer's burden / notice or pay in lieu / employer unilaterally changes a key term.</li>
+      <li><b>Bardal factors + mitigation</b> — length of service, age, position, availability of similar work; the employee must mitigate and earnings reduce damages.</li>
+      <li><b>The four negligence elements</b> — duty → breach of the standard → causation ("but for") → damages. Miss one and there is no liability.</li>
+      <li><b>Libel vs. slander</b> — permanent/written vs. transient/spoken.</li>
+      <li><b>Copyright vs. trademark vs. patent vs. confidential info</b> — creative works (life+) / brand identifiers (renewable) / inventions (20 yrs, disclosure) / secrets (indefinite).</li>
+      <li><b>™/© (on use/creation) vs. ® / registration</b> — registration is stronger but not required for basic rights.</li>
+      <li><b>Non-compete vs. non-solicit vs. non-deal vs. confidentiality</b> — most → least restrictive; courts prefer the least restrictive tool that works.</li>
+      <li><b>Employment vs. sale-of-business deference</b> — strict scrutiny vs. more deference (goodwill).</li>
+      <li><b>Ambiguity rule / no notional severance</b> — an unclear key term is fatal; courts won't rewrite an RC.</li>
+    </ul>
+  </div>
+  <h2 class="mod">Watch the absolutes (True/False trap)</h2>
+  <div class="warn">Words like <b>"always," "never," "must," "all," "only"</b> usually make a statement <b>false</b> — the law is full of exceptions. Read the qualifier before answering.</div>
+  <h2 class="mod">Case principles at a glance</h2>
+  <div class="card">
+    <table>
+      <tr><th>Case</th><th>Principle in one line</th></tr>
+      <tr><td>Matthews v. Ocean Nutrition</td><td>Dismissal damages include bonuses/incentives earned during the reasonable notice period unless clearly excluded.</td></tr>
+      <tr><td>Uber v. Heller</td><td>An unconscionable arbitration clause is invalid; the employee-classification claim can proceed.</td></tr>
+      <tr><td>Donoghue v. Stevenson</td><td>Neighbour principle; a manufacturer owes a duty of care to the ultimate consumer.</td></tr>
+      <tr><td>Whitmill v. Warner Bros.</td><td>Original tattoo designs are copyrightable; copying them can infringe.</td></tr>
+      <tr><td>Shafron v. KRG Insurance</td><td>Ambiguity in a restrictive covenant is fatal; no notional severance to save it.</td></tr>
+      <tr><td>Burgess v. Industrial Frictions</td><td>A benefit conditioned on not competing is an economic disincentive, more readily enforceable.</td></tr>
+      <tr><td>'The Pitt' (Crichton v. Warner Bros.)</td><td>A disguised derivative work can breach a frozen-rights/approval clause.</td></tr>
+      <tr><td>Louis Vuitton v. Haute Diggity Dog</td><td>Obvious parody + no likelihood of confusion = no trademark infringement.</td></tr>
+      <tr><td>Disney v. West Edmonton Mall</td><td>Trademark protection covers only the goods/services the mark is actually used with.</td></tr>
+      <tr><td>NTP v. BlackBerry</td><td>A non-practicing entity can enforce and license patents it never manufactures.</td></tr>
+    </table>
+  </div>
+  <h2 class="mod">Module 8 quick-fire (trademark &amp; patent)</h2>
+  <div class="card">
+    <ul>
+      <li><b>Genericide</b> — police your mark or it becomes generic and unenforceable (escalator, dumpster lost; Kleenex, Band-Aid, Photoshop, Xerox policed).</li>
+      <li><b>Copyright infringement</b> — copying a <b>substantial part</b> is qualitative (the "heart"), not a percentage.</li>
+      <li><b>Statutory damages</b> — $750–$30,000 <b>per use</b>, no proof of loss required.</li>
+      <li><b>Cannot patent</b> — abstract ideas/scientific principles, methods of medical treatment, bare business methods (patent the <b>application</b>, not the principle).</li>
+      <li><b>Patent bargain</b> — 20-year monopoly for public <b>disclosure</b>; extend via <b>evergreening</b>.</li>
+      <li><b>Confidential info</b> — easiest to create, lasts indefinitely, but no true monopoly; label it and limit to "need to know."</li>
+      <li><b>AI works</b> — need <b>human skill and judgment</b>; purely AI-generated may be public domain immediately.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  COM 402 study pack · Modules 6–9 · Built from class notes &amp; the assigned cases. Good luck on Test #2. 🍀<br>
+  Tip: bookmark this file or keep it in a shared drive so you can quiz yourself anytime.
+</footer>
+
+<script>
+/* ---------- TAB NAVIGATION ---------- */
+document.querySelectorAll('.tab-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById('view-'+b.dataset.view).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* ---------- DATA: FLASHCARDS ---------- */
+const FLASHCARDS = [
+  // ---- Module 6: Employment ----
+  {m:6,q:"Name the four sources of employment law in Canada.",a:"Employment standards legislation; human rights legislation; common law; and employment contracts & workplace policies."},
+  {m:6,q:"Which workplaces fall under FEDERAL jurisdiction?",a:"Banks, airlines, telecom, and interprovincial transport. Most other workplaces are provincial."},
+  {m:6,q:"How is employee vs. independent contractor decided?",a:"Substance over form — courts look at the real indicia (control, tools, chance of profit/risk of loss, integration), not the label."},
+  {m:6,q:"Why does employee/contractor classification matter?",a:"Employees receive statutory protections; contractors generally do not; misclassification can be costly."},
+  {m:6,q:"What are employment standards ('the floor')?",a:"Minimum protections that cannot be waived and set the baseline only: e.g., minimum wage, hours/overtime, vacation & stat-holiday pay, statutory leaves."},
+  {m:6,q:"How far does the duty to accommodate extend?",a:"Up to the point of undue hardship (common in disability and family-status cases)."},
+  {m:6,q:"Three workplace-safety rights of employees?",a:"The right to know about hazards, to participate in safety processes, and to refuse unsafe work."},
+  {m:6,q:"Three ways the employment relationship can end?",a:"Termination with cause, termination without cause, and constructive dismissal."},
+  {m:6,q:"Termination for cause — threshold and burden?",a:"A very high threshold (serious or cumulative misconduct); the employer bears the burden of proof."},
+  {m:6,q:"Termination without cause — what is required?",a:"The employer may terminate for any non-discriminatory reason but must give notice or pay in lieu (statutory minimums plus possible common law notice)."},
+  {m:6,q:"What are the Bardal factors?",a:"The factors for common law reasonable notice: length of service, age, position (character of employment), and availability of similar employment."},
+  {m:6,q:"What is the duty to mitigate?",a:"The employee must make reasonable efforts to find new work; earnings during the notice period reduce damages; the employer bears the burden of proving failure to mitigate."},
+  {m:6,q:"What is constructive dismissal?",a:"The employer unilaterally changes a key term of employment (pay cut, demotion, poisoned workplace), and the employee is treated as dismissed."},
+  {m:6,q:"State the two-step test from Matthews v. Ocean Nutrition.",a:"(1) Would the employee have earned the bonus/benefit during the reasonable notice period? (2) If so, does the plan's language clearly and unambiguously remove that entitlement?"},
+  {m:6,q:"Matthews v. Ocean Nutrition — outcome?",a:"15-month reasonable notice; the company's sale fell within that period, so Matthews recovered his LTIP payment (~$1.1M); the exclusion clauses were not clear enough."},
+  {m:6,q:"Uber v. Heller — principle?",a:"An arbitration clause with prohibitive upfront costs was unconscionable and invalid, letting the driver's employee-classification class action proceed."},
+  {m:6,q:"Why does a contract term that pays below minimum wage fail, even if both sides agreed?",a:"A contract cannot override an employment standard; consent does not cure illegality, so the term is unenforceable."},
+  {m:6,q:"'How' vs 'when' — which matters more for classification?",a:"How the work is done (control, tools, integration, exclusivity) matters more than when it is done."},
+  {m:6,q:"Consequences of misclassifying employees as contractors?",a:"Retroactive wages, overtime, vacation pay, and tax liabilities; courts won't excuse it even if both parties agreed or it was industry norm."},
+  {m:6,q:"Overtime rule of thumb under employment standards?",a:"Generally 1.5x pay for hours worked beyond 8 in a day (around a 40-hour week baseline)."},
+  {m:6,q:"Does a human rights claim require proof the employer intended to discriminate?",a:"No — a discriminatory effect is enough; intent is not required."},
+  {m:6,q:"What is 'undue hardship' and what do courts weigh?",a:"A high threshold requiring real difficulty (not mere inconvenience/preference); courts weigh cost, health/safety risk, impact on operations, and impact on other employees."},
+  {m:6,q:"Can employees waive workplace safety protections?",a:"No — OHS duties cannot be delegated or waived, even if the employee is willing to work unsafely."},
+  {m:6,q:"Is there such a thing as 'wrongful termination' in Canada?",a:"No — all termination is lawful; an employer can terminate anyone for any non-discriminatory reason, but without cause must give notice or pay in lieu."},
+  {m:6,q:"Notice vs. pay in lieu of notice?",a:"Notice = keep working through the period; pay in lieu = stop working now but keep getting paid for the period."},
+  {m:6,q:"Statutory minimum vs. common law reasonable notice (rough figures)?",a:"Statutory minimum ~1 week per year up to 8 weeks; common law up to ~1 month per year, up to ~24 months."},
+  {m:6,q:"Best tool to support a future for-cause termination?",a:"Documentation — a strong paper trail of each incident, the response, and what the employee was told to fix, building a pattern that meets the high threshold."},
+  {m:6,q:"Three categories of triggers for constructive dismissal?",a:"Compensation (pay/bonus/commission cuts, salary-to-hourly), duties (stripped responsibilities, reassignment, loss of authority), and dignity (demotion, reporting to a former subordinate, harassment)."},
+
+  // ---- Module 7: Torts ----
+  {m:7,q:"What is a tort?",a:"A civil wrong (other than breach of contract) that causes harm and gives rise to liability; contrast crimes (public, state-prosecuted) and breach of contract."},
+  {m:7,q:"Two general types of torts?",a:"Intentional and unintentional (negligence) torts."},
+  {m:7,q:"Four elements of negligence?",a:"(1) A duty of care exists; (2) breach of the standard of care; (3) causation; (4) damages."},
+  {m:7,q:"Define the duty of care.",a:"A legal obligation to take reasonable care to avoid causing foreseeable harm to others."},
+  {m:7,q:"What is the neighbour principle (Donoghue v Stevenson)?",a:"You must take reasonable care to avoid acts you can foresee would injure your 'neighbour' — persons so closely and directly affected that you ought to have them in contemplation."},
+  {m:7,q:"What is the standard of care?",a:"What a reasonable person would have done in the same circumstances — objective, contextual, and evolving."},
+  {m:7,q:"What is the test for causation?",a:"The 'but for' test — but for the defendant's breach, would the harm have occurred? No causation means no liability."},
+  {m:7,q:"Nature of tort damages in Canada?",a:"The plaintiff must suffer legally recognizable harm; damages are compensatory and rarely punitive."},
+  {m:7,q:"What is vicarious liability?",a:"An employer is liable for an employee's tort where it is closely connected to the employment."},
+  {m:7,q:"Libel vs. slander?",a:"Libel is defamation in a permanent form (written); slander is transient (spoken)."},
+  {m:7,q:"Defences to defamation?",a:"Truth (justification), fair comment, privilege (absolute/qualified), and responsible communication."},
+  {m:7,q:"What is negligent misrepresentation?",a:"Liability for careless statements that cause reasonable, detrimental reliance (e.g., inflated user numbers, ESG overstatements)."},
+  {m:7,q:"Donoghue v Stevenson — principle?",a:"Established modern negligence and the neighbour principle: a manufacturer owes a duty of care to the ultimate consumer of its product."},
+
+  // ---- Module 8: Intellectual Property ----
+  {m:8,q:"Four types of IP in business?",a:"Copyright, trade-marks, patents, and confidential information."},
+  {m:8,q:"Requirements for copyright protection?",a:"Originality (skill and judgment), fixation, and an author."},
+  {m:8,q:"What does copyright NOT protect?",a:"Ideas, facts, functional concepts, short phrases, and general themes."},
+  {m:8,q:"When does copyright arise, and what does registration add?",a:"It exists on creation; registration (©) provides extra protection and evidentiary advantage."},
+  {m:8,q:"Defences to copyright infringement?",a:"Fair dealing (Canada), satire/parody, and user-generated-content exceptions."},
+  {m:8,q:"Copyright remedies?",a:"Injunctions, accounting of profits, statutory damages, and delivery up / destruction."},
+  {m:8,q:"AI & copyright in Canada?",a:"The law requires 'human skill and judgment'; purely machine-generated works may lack protection. More iterative creative control = stronger claim."},
+  {m:8,q:"What is a trademark, and what do ™ and ® mean?",a:"A logo/slogan/phrase used to distinguish goods and services; ™ marks common-law rights on use, ® marks registration (superior protection)."},
+  {m:8,q:"Trademark infringement test?",a:"Likelihood of confusion, weighing strength of the mark, nature of the goods, channels of trade, and degree of resemblance."},
+  {m:8,q:"Purpose of trademark law?",a:"Protect consumers from confusion, protect brand goodwill, and prevent infringement and passing off."},
+  {m:8,q:"What is a patent, and its term?",a:"A government grant of the exclusive right to make, use, or sell an invention for 20 years, in exchange for public disclosure."},
+  {m:8,q:"Patent requirements?",a:"Novel, non-obvious, useful, and patentable subject matter."},
+  {m:8,q:"What cannot be patented?",a:"Abstract ideas, scientific principles, methods of medical treatment, and pure business methods."},
+  {m:8,q:"Four attributes of confidential information?",a:"Has commercial value, is not in the public domain, is reasonably protected, and is communicated in confidence. It can last indefinitely."},
+  {m:8,q:"Whitmill v. Warner Bros — principle?",a:"Original tattoo designs can be copyrighted; copying one (Mike Tyson's tattoo onto another actor in The Hangover Part II) can infringe. Injunction denied but strong case; settled."},
+  {m:8,q:"Which IP right is the exception that exists automatically without the state granting it?",a:"Copyright — it arises automatically on creation. The others (trademarks, patents) are state-created monopolies."},
+  {m:8,q:"Why register a copyright if it's automatic?",a:"Registration gives evidence of your creation date, which makes proving infringement easier later."},
+  {m:8,q:"Duration of copyright in Canada?",a:"Life of the author plus 70 years, after which the work enters the public domain."},
+  {m:8,q:"Does copyright infringement require copying a majority of the work?",a:"No — copying a 'substantial part' is judged qualitatively; copying the 'heart' of the work can be enough (far less than 51%)."},
+  {m:8,q:"Employee vs. independent contractor — who owns the copyright they create?",a:"Employer owns an employee's work-connected creations (esp. on employer devices); an independent contractor owns theirs unless they assign it. Startups get burned in M&A ('can't sell what you don't own')."},
+  {m:8,q:"Requirements for the user-generated content (YouTube/TikTok) exception?",a:"The use must be non-commercial, the content legally acquired, and the source attributed."},
+  {m:8,q:"Statutory damages for copyright infringement (Canada)?",a:"$750-$30,000 per use, with no need to prove actual loss."},
+  {m:8,q:"What kinds of marks are NOT registrable as trademarks?",a:"Vulgar, disparaging, and misdescriptive/geographic marks (e.g., can't call sparkling wine 'Champagne' unless it's from Champagne, France)."},
+  {m:8,q:"Why did the 'Chewy Vuitton' dog toy defeat Louis Vuitton's claim?",a:"It was an obvious parody and no reasonable consumer would confuse a $6-10k boutique bag with a $2-5 PetSmart dog toy (no likelihood of confusion)."},
+  {m:8,q:"What was clever about Lululemon trademarking 'Lululemon dupes'?",a:"It couldn't stop dupes being made, but owning the phrase lets it shut down ads, TikToks, and even invisible meta tags that use 'Lululemon dupes'."},
+  {m:8,q:"What is genericide / dilution, and the fix?",a:"When a brand name becomes the generic word for the product it loses protection (escalator, dumpster lost; Kleenex, Band-Aid, Photoshop policed). Fix: actively police the mark."},
+  {m:8,q:"What does a patent give, and in exchange for what?",a:"A 20-year monopoly to make, use, or sell the invention, in exchange for public disclosure."},
+  {m:8,q:"What is evergreening?",a:"Securing secondary patents on tweaks (new dose, coating, formulation) to extend exclusivity and hold off generics."},
+  {m:8,q:"Give the classic example of the difference between an unpatentable principle and a patentable application.",a:"You can't patent electromagnetism (a scientific principle), but you can patent a machine that uses electromagnetism in a particular way."},
+  {m:8,q:"Are methods of medical treatment or business methods patentable?",a:"Generally no — a drug compound is patentable but a surgical method isn't; business methods aren't unless tied to a concrete technological implementation."},
+  {m:8,q:"What is a patent troll (NPE)?",a:"A non-practicing entity that owns patents solely to enforce them against infringers rather than to make products (e.g., NTP v. BlackBerry)."},
+  {m:8,q:"Rough cost/time comparison: patent vs. trademark vs. copyright?",a:"Patent: $100k+ and years. Trademark: ~$3-5k. Copyright: ~$hundreds (and automatic)."},
+
+  // ---- Module 9: Restrictive Covenants ----
+  {m:9,q:"What is a restrictive covenant, and its starting presumption?",a:"A clause restricting future activity; RCs are presumptively unenforceable restraints of trade that must be justified as reasonable and clear."},
+  {m:9,q:"Five core types of restrictive covenant?",a:"Non-competition, non-solicitation, non-poaching, non-dealing/non-acceptance, and confidentiality/IP protections."},
+  {m:9,q:"Non-compete — nickname and enforceability?",a:"'The nuclear option'; hardest to enforce (especially in employment); needs strong justification and narrow drafting."},
+  {m:9,q:"Non-solicitation of clients — nickname and note?",a:"'The workhorse'; more defensible than a non-compete; definitions ('client', 'solicitation') are everything."},
+  {m:9,q:"The two levels of deference (context)?",a:"Employment = strict scrutiny (power imbalance); sale of a business = more deference (protecting purchased goodwill)."},
+  {m:9,q:"The enforceability checklist?",a:"Legitimate proprietary interest, reasonable duration, reasonable scope of activity, reasonable geography, and clear/unambiguous language."},
+  {m:9,q:"What counts as a legitimate proprietary interest?",a:"Customer relationships/goodwill, confidential info/trade secrets, and sometimes specialized training — NOT preventing ordinary competition."},
+  {m:9,q:"Rule-of-thumb reasonable duration?",a:"About 2 years; tie it to the business/sales cycle; a sale of business can support a longer period."},
+  {m:9,q:"The ambiguity rule ('the death knell')?",a:"If a key term (geography, role, client) is unclear, courts won't rewrite it — ambiguity is fatal."},
+  {m:9,q:"Can courts sever/read down an overbroad RC?",a:"Notional severance ('reading down') is generally not allowed; blue-pencil severance is limited and risky; overreach can void the whole clause."},
+  {m:9,q:"The drafting hierarchy (least to most restrictive)?",a:"Confidentiality/IP/return of info → non-solicitation → non-dealing → non-competition; use the least restrictive tool that works."},
+  {m:9,q:"Shafron v. KRG — principle?",a:"Ambiguity is fatal: 'Metropolitan City of Vancouver' was undefined/ambiguous, so the covenant was unenforceable; courts won't use notional severance to fix an unreasonable/ambiguous RC."},
+  {m:9,q:"Burgess v. Industrial Frictions — principle?",a:"A clause making a payment conditional on not breaching a fiduciary duty is an 'economic disincentive', not an outright prohibition, and is more readily enforceable — especially in a sale-of-business context with an insider."}
+];
+
+/* ---------- DATA: QUIZ BANK ----------
+   type: 'tf' | 'mc' | 'fill' | 'short'
+   tf   -> answer:true/false
+   mc   -> options:[], correct:index
+   fill -> accept:[] (case/space-insensitive; substring OK)
+   short-> model: (self-graded)
+------------------------------------------------------------------ */
+const QUIZ = [
+  // ---- Module 6: Employment ----
+  {m:6,type:"mc",q:"Which of these is a FEDERALLY regulated workplace?",options:["A restaurant","A bank","A retail store","A provincial law firm"],correct:1,why:"Federal jurisdiction covers banks, airlines, telecom, and interprovincial transport; most others are provincial."},
+  {m:6,type:"tf",q:"Employment standards such as minimum wage and overtime can be waived if the employee agrees in writing.",answer:false,why:"They are a floor of minimum protections that cannot be waived."},
+  {m:6,type:"mc",q:"Whether a worker is an employee or independent contractor is determined by:",options:["The label used in the contract","Substance over form (the real indicia of the relationship)","Who buys the worker's lunch","The worker's chosen job title"],correct:1,why:"Courts apply substance over form — control, tools, chance of profit/risk of loss, integration — not the label."},
+  {m:6,type:"fill",q:"The employer's duty to accommodate a protected ground extends up to the point of ____ hardship.",accept:["undue"],why:"The duty to accommodate runs up to the point of undue hardship."},
+  {m:6,type:"mc",q:"Which is NOT one of an employee's core workplace-safety rights?",options:["The right to know about hazards","The right to participate in safety processes","The right to refuse unsafe work","The right to set their own wage"],correct:3,why:"The three rights are to know, to participate, and to refuse unsafe work."},
+  {m:6,type:"tf",q:"'Termination without cause' means the employer owes the employee nothing.",answer:false,why:"The employer may terminate for any non-discriminatory reason but must give notice or pay in lieu."},
+  {m:6,type:"mc",q:"The Bardal factors used to set reasonable notice include all EXCEPT:",options:["Length of service","Age","Position / character of employment","The employee's marital status"],correct:3,why:"Bardal factors: length of service, age, position, and availability of similar employment."},
+  {m:6,type:"short",q:"What is constructive dismissal?",model:"Where the employer unilaterally changes a fundamental/key term of employment (e.g., a pay cut, demotion, or poisoned workplace), so the employee is treated as having been dismissed."},
+  {m:6,type:"mc",q:"Who bears the burden of proving an employee failed to mitigate?",options:["The employee","The employer","The court","No one — it is presumed"],correct:1,why:"The employer bears the burden of proving a failure to mitigate."},
+  {m:6,type:"tf",q:"Termination for cause has a low threshold, and the employee must prove it.",answer:false,why:"It is a very high threshold, and the employer bears the burden of proof."},
+  {m:6,type:"short",q:"State the two-step test from Matthews v. Ocean Nutrition for whether dismissal damages include a bonus/incentive.",model:"(1) Would the employee have been entitled to the bonus/benefit as part of compensation during the reasonable notice period? (2) If so, do the terms of the plan unambiguously take away or limit that common-law right?"},
+  {m:6,type:"mc",q:"In Matthews v. Ocean Nutrition, the employee recovered his LTIP payment because:",options:["He was still actively employed at the sale","The sale occurred within his reasonable notice period and the exclusion language was not clear enough","The plan clearly excluded departing employees","He had never actually left the company"],correct:1,why:"Reasonable notice was 15 months; the sale fell within it, and the exclusion clauses were not sufficiently clear."},
+  {m:6,type:"fill",q:"Common law reasonable notice is measured using the ____ factors.",accept:["Bardal"],why:"The Bardal factors: length of service, age, position, and availability of similar employment."},
+  {m:6,type:"mc",q:"Uber v. Heller struck down an arbitration clause on the basis that it was:",options:["Illegal","Unconscionable","A trademark","Frustrated"],correct:1,why:"The clause's prohibitive upfront cost made it unconscionable and therefore invalid."},
+  {m:6,type:"tf",q:"A written contract term always overrides employment standards legislation if the employee signed it.",answer:false,why:"A contract cannot fall below the statutory floor; consent does not cure illegality, so the term is unenforceable."},
+  {m:6,type:"mc",q:"Which factor points toward a worker being an INDEPENDENT CONTRACTOR rather than an employee?",options:["The employer sets the schedule and approves the work","The employer owns the tools","The worker can profit or suffer a loss","The worker can only work for this one company"],correct:2,why:"Chance of profit/risk of loss points to a contractor; control, employer-owned tools, and exclusivity point to an employee."},
+  {m:6,type:"tf",q:"Because the Supreme Court in Uber v. Heller decided the case, we now know Heller is legally an employee.",answer:false,why:"The employee-vs-contractor question was never decided; the case turned on the arbitration clause being unconscionable."},
+  {m:6,type:"fill",q:"Employment standards set a floor, not a ceiling; the idea that consent does not cure ____ is why a sub-minimum-wage term is void.",accept:["illegality"],why:"Consent does not cure illegality — a below-floor term is unenforceable even if agreed."},
+  {m:6,type:"mc",q:"A human rights claim in employment requires the employee to prove:",options:["That the employer intended to discriminate","Only that they suffered a discriminatory effect","That the contract was breached","That they were terminated for cause"],correct:1,why:"No proof of intent is required; a discriminatory effect is enough."},
+  {m:6,type:"short",q:"What is the 'undue hardship' standard, and what do courts weigh?",model:"A high threshold requiring real difficulty (not mere inconvenience or preference). Courts weigh cost (relative to employer size), health and safety risks, impact on operations, and impact on other employees."},
+  {m:6,type:"tf",q:"An employee can agree to waive occupational health and safety protections if they prefer to work without them.",answer:false,why:"OHS duties cannot be delegated or waived, even with the employee's consent."},
+  {m:6,type:"mc",q:"'Termination without cause' means:",options:["The employer did something wrongful","The employer must give notice or pay in lieu of notice","The employee gets nothing","The employee was fired for serious misconduct"],correct:1,why:"All termination is lawful; without cause, the employer owes notice or pay in lieu. 'Wrongful termination' isn't a legal category."},
+  {m:6,type:"fill",q:"Keeping an employee on payroll for the notice period without requiring them to work is called pay in ____ of notice.",accept:["lieu"],why:"Pay in lieu of notice = paying out the notice period instead of having the employee work it."},
+  {m:6,type:"mc",q:"The single best tool for an employer building toward a for-cause termination is:",options:["A larger salary","Thorough documentation of incidents and responses","A longer contract","A non-compete clause"],correct:1,why:"A strong paper trail establishes the pattern of behaviour needed to meet the high for-cause threshold."},
+  {m:6,type:"short",q:"Give the rough statutory-minimum and common-law figures for reasonable notice.",model:"Statutory minimum: about 1 week per year of service, up to 8 weeks. Common law: up to about 1 month per year, up to about 24 months."},
+
+  // ---- Module 7: Torts ----
+  {m:7,type:"mc",q:"A tort is best described as:",options:["A crime prosecuted by the state","A civil wrong (other than breach of contract) causing harm","A breach of an agreed contract term","A regulatory licensing fee"],correct:1,why:"A tort is a civil wrong other than breach of contract that causes harm and gives rise to liability."},
+  {m:7,type:"short",q:"Name the four elements of negligence.",model:"(1) A duty of care exists; (2) breach of the standard of care; (3) causation; and (4) damages."},
+  {m:7,type:"fill",q:"The neighbour principle comes from the case of ____ v. Stevenson.",accept:["Donoghue","M'Alister","McAlister"],why:"Donoghue v. Stevenson established the neighbour principle."},
+  {m:7,type:"tf",q:"The standard of care is measured by what this particular defendant personally thought was reasonable.",answer:false,why:"It is an objective test — what a reasonable person would have done in the same circumstances."},
+  {m:7,type:"mc",q:"The test for causation in negligence is:",options:["The 'but for' test","The neighbour test","The reasonable person test","The balance of convenience"],correct:0,why:"Causation uses the 'but for' test: but for the breach, would the harm have occurred?"},
+  {m:7,type:"tf",q:"Even where a duty and a breach exist, there is no liability if the breach did not cause the plaintiff's damages.",answer:true,why:"Negligence without causation = no liability; bad conduct alone is not enough."},
+  {m:7,type:"mc",q:"Libel differs from slander in that libel is:",options:["Spoken and transient","In a permanent / written form","Always a criminal offence","A defence to defamation"],correct:1,why:"Libel is defamation in a permanent (written) form; slander is transient (spoken)."},
+  {m:7,type:"mc",q:"Which is a recognized defence to defamation?",options:["Frustration","Truth (justification)","Mitigation","Novation"],correct:1,why:"Defences include truth/justification, fair comment, privilege, and responsible communication."},
+  {m:7,type:"short",q:"What is vicarious liability?",model:"Where an employer is held liable for an employee's tort because it is closely connected to the employment (e.g., a delivery driver's negligence)."},
+  {m:7,type:"mc",q:"A startup inflates its user numbers and investors rely on that to their detriment. This is closest to:",options:["Defamation","Negligent misrepresentation","Slander","Patent infringement"],correct:1,why:"Negligent misrepresentation is liability for careless statements causing reliance."},
+  {m:7,type:"fill",q:"In Canada, tort damages are primarily ____ in nature, and only rarely punitive.",accept:["compensatory"],why:"Damages are compensatory; punitive damages are rare in Canada."},
+  {m:7,type:"short",q:"State the principle of Donoghue v Stevenson.",model:"It established modern negligence and the neighbour principle: a manufacturer owes a duty of care to the ultimate consumer of its product, even without a contract."},
+  {m:7,type:"mc",q:"NAME THE CASE: A woman drank ginger beer containing a decomposed snail and sued the manufacturer even though she had no contract with it.",options:["Stella Liebeck v. McDonald's","Donoghue v. Stevenson","Matthews v. Ocean Nutrition","Shafron v. KRG"],correct:1,why:"Donoghue v. Stevenson — the snail-in-the-ginger-beer case that founded the neighbour principle."},
+
+  // ---- Module 8: Intellectual Property ----
+  {m:8,type:"short",q:"Name the four types of IP relevant to business.",model:"Copyright, trade-marks, patents, and confidential information."},
+  {m:8,type:"mc",q:"The requirements for copyright protection are:",options:["Novelty, non-obviousness, usefulness","Originality (skill & judgment), fixation, and an author","Registration and a filing fee","Commercial value and confidentiality"],correct:1,why:"Copyright requires originality (skill and judgment), fixation, and an author."},
+  {m:8,type:"tf",q:"Copyright protects ideas and facts themselves.",answer:false,why:"Copyright protects expression, not ideas, facts, functional concepts, short phrases, or general themes."},
+  {m:8,type:"fill",q:"In Canada, the main statutory defence to copyright infringement is ____ dealing.",accept:["fair"],why:"Fair dealing is the Canadian defence (alongside satire/parody and user-generated-content exceptions)."},
+  {m:8,type:"mc",q:"A patent gives the inventor an exclusive right for:",options:["15 years","20 years","Life of the author plus 70 years","Indefinitely"],correct:1,why:"A patent lasts 20 years, in exchange for public disclosure of the invention."},
+  {m:8,type:"mc",q:"Which of these CANNOT be patented?",options:["A new machine","A method of medical treatment","A novel manufacturing process","A useful new chemical compound"],correct:1,why:"Methods of medical treatment (like abstract ideas, scientific principles, and pure business methods) cannot be patented."},
+  {m:8,type:"short",q:"List the three requirements (besides patentable subject matter) for a patent.",model:"Novel, non-obvious, and useful."},
+  {m:8,type:"tf",q:"A trademark can gain some protection at common law simply through use (™).",answer:true,why:"Use gives common-law protection (™); registration (®) provides superior protection."},
+  {m:8,type:"mc",q:"Trademark infringement turns on:",options:["Novelty","The likelihood of confusion","Fixation","The 'but for' test"],correct:1,why:"The test is likelihood of confusion — strength of mark, nature of goods, channels of trade, degree of resemblance."},
+  {m:8,type:"fill",q:"Confidential information must have commercial value, not be public, be reasonably protected, and be communicated in ____.",accept:["confidence"],why:"The four attributes include being communicated in confidence."},
+  {m:8,type:"tf",q:"Unlike patents and copyright, confidential information can last indefinitely.",answer:true,why:"CI can last indefinitely, as long as it stays secret and protected."},
+  {m:8,type:"mc",q:"Under Canadian law, a purely machine-generated AI work may lack copyright because the law requires:",options:["A registration certificate","Human skill and judgment","A trademark","Fixation only"],correct:1,why:"Canadian copyright requires human skill and judgment; purely machine-generated works may not qualify."},
+  {m:8,type:"short",q:"State the principle of Whitmill v. Warner Bros.",model:"An original tattoo design can be protected by copyright, and copying it (even onto a different person/medium) can infringe. The court denied the injunction but found a strong case on the merits; it then settled."},
+  {m:8,type:"mc",q:"NAME THE CASE: A tattoo artist sued a film studio for copying Mike Tyson's facial tattoo onto another actor in The Hangover Part II.",options:["Whitmill v. Warner Bros.","Donoghue v. Stevenson","Waymo v. Uber","Shafron v. KRG"],correct:0,why:"Whitmill v. Warner Bros. — the tattoo copyright case."},
+  {m:8,type:"mc",q:"Which form of IP is the exception that arises automatically, without a state grant?",options:["Patents","Trademarks","Copyright","Confidential information"],correct:2,why:"Copyright arises automatically on creation; patents and trademarks are state-created monopolies."},
+  {m:8,type:"tf",q:"Copyright infringement requires copying a majority (more than 51%) of the work.",answer:false,why:"Copying a 'substantial part' is judged qualitatively; copying the 'heart' of the work can be enough."},
+  {m:8,type:"fill",q:"Copyright in Canada lasts for the life of the author plus ____ years.",accept:["70","seventy"],why:"Life of the author + 70 years, then the work enters the public domain."},
+  {m:8,type:"mc",q:"A startup used independent contractors to write its code and never got assignments. In an acquisition, this means:",options:["The startup owns the code because it paid for it","The contractors may own the copyright, so the startup can't sell it","Copyright doesn't apply to code","The buyer automatically owns it"],correct:1,why:"Contractors own what they create unless they assign it — 'you can't sell what you don't own.'"},
+  {m:8,type:"mc",q:"To qualify for the user-generated content (YouTube/TikTok) exception, the use must be:",options:["Commercial and monetized","Non-commercial, from legally acquired content, and attributed","Registered with the government","Longer than the original"],correct:1,why:"It must be non-commercial, legally acquired, and attributed."},
+  {m:8,type:"fill",q:"Copyright statutory damages run up to $____ per use, with no need to prove actual loss.",accept:["30000","30,000"],why:"Statutory damages range from $750 to $30,000 per use."},
+  {m:8,type:"mc",q:"Which is NOT registrable as a trademark?",options:["A coined, fanciful word","A misdescriptive geographic term like 'Champagne' for non-Champagne wine","A distinctive logo","A made-up slogan"],correct:1,why:"Vulgar, disparaging, and misdescriptive/geographic marks cannot be registered."},
+  {m:8,type:"short",q:"Why did Louis Vuitton lose against the 'Chewy Vuitton' dog toy?",model:"It was an obvious parody, and no reasonable consumer would confuse a $6-10k boutique handbag with a $2-5 PetSmart dog toy, so there was no likelihood of confusion."},
+  {m:8,type:"mc",q:"A company must actively police its trademark primarily to avoid:",options:["Paying renewal fees","Genericide/dilution making the mark unenforceable","Losing its patent","Breaching an NDA"],correct:1,why:"If a mark becomes the generic term (escalator, dumpster), it loses protection — so brands police use (Kleenex, Photoshop, Band-Aid)."},
+  {m:8,type:"fill",q:"Securing secondary patents on tweaks like a new dose or coating to extend exclusivity is called ____.",accept:["evergreening"],why:"Evergreening extends a patent monopoly and holds off generics."},
+  {m:8,type:"mc",q:"Which CANNOT be patented?",options:["A machine that applies electromagnetism in a specific way","The scientific principle of electromagnetism itself","A novel bagless vacuum mechanism","A new useful chemical compound"],correct:1,why:"You can't patent a scientific principle, only a concrete application of it."},
+  {m:8,type:"short",q:"Name the three requirements to obtain a patent, and give one thing that cannot be patented.",model:"Novel, non-obvious, and useful. Cannot patent: abstract ideas/scientific principles, methods of medical treatment, or (bare) business methods."},
+  {m:8,type:"mc",q:"NAME THE CASE: A non-practicing entity that owned wireless-email patents but made no products sued and licensed to a smartphone maker.",options:["NTP v. BlackBerry","Whitmill v. Warner Bros.","Louis Vuitton v. Haute Diggity Dog","Dyson v. Hoover"],correct:0,why:"NTP v. BlackBerry — a classic patent-troll/licensing example."},
+  {m:8,type:"tf",q:"Confidential information can last indefinitely, unlike patents and copyright.",answer:true,why:"As long as it keeps its four attributes (value, not public, reasonably protected, communicated in confidence), it can last indefinitely."},
+
+  // ---- Module 9: Restrictive Covenants ----
+  {m:9,type:"tf",q:"Restrictive covenants are presumptively enforceable, and the challenger must prove they are unreasonable.",answer:false,why:"They are presumptively unenforceable restraints of trade; the party seeking to enforce must justify them as reasonable and clear."},
+  {m:9,type:"short",q:"Name the five core types of restrictive covenant.",model:"Non-competition, non-solicitation, non-poaching, non-dealing/non-acceptance, and confidentiality/IP protections."},
+  {m:9,type:"mc",q:"The 'nuclear option,' hardest to enforce, is the:",options:["Non-solicitation clause","Non-competition clause","Confidentiality clause","Non-dealing clause"],correct:1,why:"The non-competition clause is the 'nuclear option' — hardest to enforce, especially in employment."},
+  {m:9,type:"mc",q:"Which context receives MORE judicial deference (easier to enforce a covenant)?",options:["Employment","Sale of a business","Both are treated identically","Neither is ever enforced"],correct:1,why:"Sale of a business protects purchased goodwill and gets more deference; employment gets strict scrutiny."},
+  {m:9,type:"fill",q:"A restrictive covenant that uses an unclear key term is generally fatal because of the ____ rule.",accept:["ambiguity"],why:"The ambiguity rule ('the death knell') — courts won't rewrite an unclear covenant."},
+  {m:9,type:"tf",q:"Courts will 'read down' (notionally sever) an overly broad restrictive covenant to make it reasonable.",answer:false,why:"Notional severance is generally not allowed for RCs (Shafron); blue-pencil severance is limited and risky."},
+  {m:9,type:"mc",q:"A legitimate proprietary interest that can justify an RC does NOT include:",options:["Customer relationships / goodwill","Trade secrets / confidential info","Preventing ordinary competition","Specialized training (sometimes)"],correct:2,why:"Preventing 'ordinary' competition is not a legitimate proprietary interest."},
+  {m:9,type:"short",q:"In one line, why was the covenant in Shafron v. KRG unenforceable?",model:"The geographic term 'Metropolitan City of Vancouver' was ambiguous/undefined, and courts will not rewrite or read down an ambiguous restrictive covenant to save it."},
+  {m:9,type:"mc",q:"The rule-of-thumb 'reasonable' duration for a business restrictive covenant is about:",options:["6 months","2 years","10 years","Indefinite"],correct:1,why:"About 2 years is the general rule of thumb; tie it to the business/sales cycle."},
+  {m:9,type:"fill",q:"The drafting hierarchy runs from confidentiality (least restrictive) up to ____ (most restrictive).",accept:["non-competition","non competition","non-compete","noncompete"],why:"Least to most restrictive: confidentiality → non-solicitation → non-dealing → non-competition."},
+  {m:9,type:"mc",q:"In Burgess v. Industrial Frictions, the clause conditioning payment on not breaching a fiduciary duty was treated as:",options:["An outright prohibition / restraint","An economic disincentive (more readily enforceable)","An unconscionable term","A trademark"],correct:1,why:"It was an economic disincentive, not an outright prohibition, and so was more readily enforceable."},
+  {m:9,type:"short",q:"State the principle of Shafron v. KRG Insurance Brokers.",model:"Ambiguity in a restrictive covenant is fatal; courts will not use notional severance (or rectification) to make an unreasonable or ambiguous covenant reasonable — draft it clearly and reasonably."},
+  {m:9,type:"mc",q:"NAME THE CASE: A covenant barred insurance work in the 'Metropolitan City of Vancouver,' a term with no fixed meaning; the SCC held it unenforceable for ambiguity.",options:["Burgess v. Industrial Frictions","Shafron v. KRG","Matthews v. Ocean Nutrition","Uber v. Heller"],correct:1,why:"Shafron v. KRG — ambiguity in a restrictive covenant is fatal."},
+
+  // ---- SCENARIO / APPLICATION ROUND ----
+  {m:6,type:"mc",q:"SCENARIO: An employer cuts a manager's pay by 40% and strips her of her main duties; she resigns. Her best claim is:",options:["Termination for cause","Constructive dismissal","Frustration of contract","Negligent misrepresentation"],correct:1,why:"A unilateral change to a key term (pay/duties) can amount to constructive dismissal."},
+  {m:6,type:"short",q:"SCENARIO: A worker is dismissed without cause after 12 years. What determines what he is owed, and what must he do to limit the employer's exposure?",model:"Statutory minimums plus common law reasonable notice (set by the Bardal factors) determine the amount. He must mitigate by making reasonable efforts to find comparable work; earnings during the notice period reduce the damages."},
+  {m:7,type:"mc",q:"SCENARIO: A delivery driver negligently injures a pedestrian while making deliveries for his employer. The employer may be liable under:",options:["Vicarious liability","Defamation","Patent law","Frustration"],correct:0,why:"Vicarious liability — the employer is liable for a tort closely connected to the employment."},
+  {m:7,type:"short",q:"SCENARIO: A cafe serves coffee so hot it causes severe burns. Walk through the four questions a negligence court would ask.",model:"(1) Did the cafe owe a duty of care to the customer? (2) Did it breach the standard of care (would a reasonable cafe serve it that hot)? (3) Causation — but for that conduct, would the burns have occurred? (4) Did the customer suffer legally recognizable damages?"},
+  {m:8,type:"mc",q:"SCENARIO: A startup wants indefinite protection for its secret formula rather than a 20-year monopoly with public disclosure. It should rely on:",options:["Copyright","A trademark","Confidential information / trade secret","A patent"],correct:2,why:"Confidential information can last indefinitely and avoids the disclosure a patent requires."},
+  {m:8,type:"short",q:"SCENARIO: An employee uses a generative-AI tool with minimal prompting to produce an image the company wants to protect. What's the Canadian copyright concern?",model:"Canadian copyright requires human skill and judgment. A minimal-prompt, largely machine-generated work may not attract copyright; more iterative human creative control strengthens the claim."},
+  {m:9,type:"mc",q:"SCENARIO: An employer wants to protect its client relationships with the least legal risk of being unenforceable. The safest tool is usually a:",options:["Non-competition clause","Non-solicitation clause","Non-dealing clause","Nothing is ever enforceable"],correct:1,why:"Non-solicitation ('the workhorse') is more defensible than a non-compete while still protecting clients."},
+  {m:9,type:"short",q:"SCENARIO: A clause bars a departing employee from 'any business similar to the Company anywhere in Western Canada' for 24 months. Give two reasons a court might refuse to enforce it.",model:"Overbroad scope of activity ('any business similar' / 'any involvement') and vague, overbroad geography ('Western Canada') — plus possible ambiguity. Because courts won't read down or rewrite an RC, these defects can make the whole clause unenforceable."}
+];
+
+/* ---------- PERSISTENT "GOT WRONG" STORAGE ---------- */
+const STORE={
+  load(key){ try{ return JSON.parse(localStorage.getItem(key))||[]; }catch(e){ return (window.__mem&&window.__mem[key])||[]; } },
+  save(key,val){ try{ localStorage.setItem(key,JSON.stringify(val)); }catch(e){ window.__mem=window.__mem||{}; window.__mem[key]=val; } }
+};
+let fcWrong=STORE.load('com402_e2_fc_wrong');     // array of flashcard question-texts
+function fcKey(c){return c.q;}
+function isWrong(c){return fcWrong.indexOf(fcKey(c))>=0;}
+function addWrong(c){ if(!isWrong(c)){ fcWrong.push(fcKey(c)); STORE.save('com402_e2_fc_wrong',fcWrong); } updateWrongCount(); }
+function removeWrong(c){ const i=fcWrong.indexOf(fcKey(c)); if(i>=0){ fcWrong.splice(i,1); STORE.save('com402_e2_fc_wrong',fcWrong); } updateWrongCount(); }
+function updateWrongCount(){
+  const el=document.getElementById('fc-wrongcount');
+  const rBtn=document.getElementById('fc-review');
+  const cBtn=document.getElementById('fc-clearwrong');
+  const n=fcWrong.length;
+  el.textContent = n ? ('⚠ '+n+' term'+(n>1?'s':'')+' in your review deck — press the ⚠ Review deck button to drill them.') : '';
+  if(rBtn){ rBtn.style.display = n?'':'none'; rBtn.textContent='⚠ Review deck ('+n+')'; }
+  if(cBtn){ cBtn.style.display = n?'':'none'; }
+}
+
+/* ---------- FLASHCARD ENGINE ---------- */
+let fcDeck=[], fcIdx=0, fcFront=true, fcReverse=false;
+function buildDeck(){
+  const m=document.getElementById('fc-module').value;
+  if(m==='wrong'){
+    fcDeck=FLASHCARDS.filter(isWrong);
+  }else{
+    fcDeck=FLASHCARDS.filter(c=>m==='all'||String(c.m)===m);
+  }
+  fcIdx=0; fcFront=true; renderCard();
+}
+function renderCard(){
+  const grade=document.getElementById('fc-grade');
+  if(!fcDeck.length){
+    document.getElementById('fc-label').textContent='';
+    document.getElementById('fc-text').textContent = document.getElementById('fc-module').value==='wrong'
+      ? '🎉 Your review deck is empty — nothing to revisit right now.' : 'No cards.';
+    document.getElementById('fc-counter').textContent='';
+    grade.style.display='none';
+    return;
+  }
+  const c=fcDeck[fcIdx];
+  const tag=isWrong(c)?' · ⚠ in review deck':'';
+  // direction: in reverse mode the ANSWER is shown first
+  const faceIsAnswer = fcReverse ? fcFront : !fcFront;
+  document.getElementById('fc-label').textContent=(faceIsAnswer?'ANSWER':'QUESTION')+' · MOD '+c.m+tag;
+  document.getElementById('fc-text').textContent=faceIsAnswer?c.a:c.q;
+  const fcEl=document.getElementById('flashcard');
+  fcEl.style.background=faceIsAnswer?'#14311f':'#1b1d3a';
+  fcEl.style.borderTopColor=faceIsAnswer?'var(--good)':'var(--blue)';
+  fcEl.style.color=faceIsAnswer?'#8ef0bd':'var(--ink)';
+  document.getElementById('fc-counter').textContent=`Card ${fcIdx+1} of ${fcDeck.length} — click card to flip`;
+  // show grade buttons only once the answer is revealed
+  grade.style.display=fcFront?'none':'flex';
+  document.getElementById('fc-missed').textContent = isWrong(c)?'✗ Keep in review':'✗ Review later';
+}
+function fcAdvance(){
+  // after grading, move to next card; if reviewing the wrong-deck and it shrank, rebuild
+  if(document.getElementById('fc-module').value==='wrong'){ buildDeck(); return; }
+  fcIdx=(fcIdx+1)%fcDeck.length; fcFront=true; renderCard();
+}
+document.getElementById('flashcard').addEventListener('click',()=>{fcFront=!fcFront;renderCard();});
+document.getElementById('fc-next').addEventListener('click',()=>{fcIdx=(fcIdx+1)%fcDeck.length;fcFront=true;renderCard();});
+document.getElementById('fc-prev').addEventListener('click',()=>{fcIdx=(fcIdx-1+fcDeck.length)%fcDeck.length;fcFront=true;renderCard();});
+document.getElementById('fc-module').addEventListener('change',buildDeck);
+document.getElementById('fc-direction').addEventListener('click',(e)=>{
+  fcReverse=!fcReverse; fcFront=true;
+  e.target.textContent = fcReverse ? '🔃 Answer first' : '🔃 Question first';
+  renderCard();
+});
+document.getElementById('fc-shuffle').addEventListener('click',()=>{fcDeck.sort(()=>Math.random()-0.5);fcIdx=0;fcFront=true;renderCard();});
+document.getElementById('fc-review').addEventListener('click',()=>{
+  document.getElementById('fc-module').value='wrong';
+  buildDeck();
+  document.getElementById('view-cards').scrollIntoView({behavior:'smooth',block:'start'});
+});
+document.getElementById('fc-knew').addEventListener('click',()=>{ if(fcDeck.length){ removeWrong(fcDeck[fcIdx]); fcAdvance(); } });
+document.getElementById('fc-missed').addEventListener('click',()=>{ if(fcDeck.length){ addWrong(fcDeck[fcIdx]); fcAdvance(); } });
+document.getElementById('fc-clearwrong').addEventListener('click',()=>{
+  if(!fcWrong.length){ return; }
+  if(confirm('Empty your flashcard review deck? This clears all '+fcWrong.length+' terms you marked to revisit.')){
+    fcWrong=[]; STORE.save('com402_e2_fc_wrong',fcWrong); updateWrongCount(); buildDeck();
+  }
+});
+updateWrongCount();
+buildDeck();
+
+/* ---------- LEARN MODE (Quizlet-style adaptive rounds) ---------- */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function norm(s){return (s||'').toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();}
+
+const LEARN_KEY='com402_e2_learn';
+function loadLevels(){ try{ const v=JSON.parse(localStorage.getItem(LEARN_KEY)); return (v&&typeof v==='object'&&!Array.isArray(v))?v:{}; }catch(e){ return (window.__mem&&window.__mem[LEARN_KEY])||{}; } }
+function saveLevels(){ try{ localStorage.setItem(LEARN_KEY,JSON.stringify(learnLevels)); }catch(e){ window.__mem=window.__mem||{}; window.__mem[LEARN_KEY]=learnLevels; } }
+let learnLevels=loadLevels();
+function qKey(q){return q.q;}
+function lvl(q){return learnLevels[qKey(q)]||0;}
+function setLvl(q,v){learnLevels[qKey(q)]=v; saveLevels();}
+
+const ROUND_SIZE=7;
+let learnPool=[], roundQueue=[], roundPtr=0, roundNum=1, learnLocked=false;
+const typeLabel={tf:'TRUE / FALSE',mc:'MULTIPLE CHOICE',fill:'FILL IN THE BLANK',short:'SHORT ANSWER'};
+
+function learnScope(){ const m=document.getElementById('learn-module').value; return QUIZ.filter(q=>m==='all'||String(q.m)===m); }
+function canonical(q){
+  if(q.type==='tf') return q.answer?'True':'False';
+  if(q.type==='mc') return q.options[q.correct];
+  if(q.type==='fill') return q.accept[0];
+  return q.model;
+}
+function show(id){ ['learn-start','learn-run','learn-summary'].forEach(x=>document.getElementById(x).classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); }
+
+function updateBuckets(){
+  let n0=0,n1=0,n2=0;
+  learnPool.forEach(q=>{const L=lvl(q); if(L>=2)n2++; else if(L===1)n1++; else n0++;});
+  document.getElementById('lb-new').textContent=n0;
+  document.getElementById('lb-learning').textContent=n1;
+  document.getElementById('lb-mastered').textContent=n2;
+  document.getElementById('lb-round').textContent=roundNum;
+  const pct=learnPool.length?Math.round(n2/learnPool.length*100):0;
+  document.getElementById('learn-bar').style.width=pct+'%';
+}
+function renderOverview(){
+  const scope=learnScope();
+  let n1=0,n2=0; scope.forEach(q=>{const L=lvl(q); if(L>=2)n2++; else if(L===1)n1++;});
+  const pct=scope.length?Math.round(n2/scope.length*100):0;
+  document.getElementById('learn-overview').innerHTML=
+    '<div class="learn-progress"><i style="width:'+pct+'%"></i></div>'+
+    '<div class="muted" style="font-size:13px">'+scope.length+' terms in scope · <b style="color:var(--good)">'+n2+' mastered</b> · <b style="color:var(--gold)">'+n1+' still learning</b> · '+pct+'% complete</div>';
+}
+
+document.getElementById('learn-module').addEventListener('change',renderOverview);
+document.getElementById('learn-start-btn').addEventListener('click',()=>{ learnPool=learnScope(); roundNum=1; startRound(); });
+document.getElementById('learn-reset').addEventListener('click',()=>{
+  if(!confirm('Reset your Learn progress for the selected module scope?')) return;
+  learnScope().forEach(q=>{ delete learnLevels[qKey(q)]; }); saveLevels(); renderOverview();
+});
+document.getElementById('learn-exit').addEventListener('click',()=>{ show('learn-start'); renderOverview(); window.scrollTo({top:0,behavior:'smooth'}); });
+
+function startRound(){
+  const unmastered=learnPool.filter(q=>lvl(q)<2);
+  if(!unmastered.length){ completion(); return; }
+  const learning=shuffle(unmastered.filter(q=>lvl(q)===1));
+  const fresh=shuffle(unmastered.filter(q=>lvl(q)===0));
+  roundQueue=shuffle(learning.concat(fresh).slice(0,ROUND_SIZE));
+  roundPtr=0;
+  show('learn-run'); updateBuckets(); renderQuestion();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function buildChoiceOptions(q){
+  const correct=canonical(q);
+  const seen={}; seen[norm(correct)]=1; const others=[];
+  shuffle(QUIZ.filter(x=>x.q!==q.q&&x.m===q.m)).forEach(x=>{const t=canonical(x); if(t&&!seen[norm(t)]){seen[norm(t)]=1; others.push(t);} });
+  shuffle(QUIZ.filter(x=>x.q!==q.q&&x.m!==q.m)).forEach(x=>{const t=canonical(x); if(t&&!seen[norm(t)]){seen[norm(t)]=1; others.push(t);} });
+  const distract=others.slice(0,3).map(t=>({t:t,correct:false}));
+  return shuffle([{t:correct,correct:true}].concat(distract));
+}
+
+function renderQuestion(){
+  learnLocked=false;
+  if(roundPtr>=roundQueue.length){ roundSummary(); return; }
+  const q=roundQueue[roundPtr];
+  const L=lvl(q);
+  document.getElementById('learn-count').textContent=roundPtr+' / '+roundQueue.length+' this round';
+  let mode;
+  if(q.type==='tf') mode='choice';
+  else if(q.type==='fill') mode = L<1 ? 'choice' : 'type';
+  else if(q.type==='mc') mode = L<1 ? 'choice' : 'self';
+  else mode='self';
+  const tagText = mode==='choice' ? 'RECOGNIZE · pick the answer' : (mode==='type' ? 'RECALL · type the answer' : 'RECALL · type, then check');
+  const tagClass = mode==='choice' ? '' : 'recall';
+  let inner='<span class="learn-tag '+tagClass+'">'+tagText+'</span><span class="learn-mod">Module '+q.m+' · '+typeLabel[q.type]+'</span>';
+  inner+='<div class="prompt">'+q.q+'</div>';
+  const host=document.getElementById('learn-question');
+  if(mode==='choice'){
+    const choices=(q.type==='tf')?[{t:'True',correct:q.answer===true},{t:'False',correct:q.answer===false}]:buildChoiceOptions(q);
+    inner+='<div class="opts" id="learn-opts">'+choices.map((c,i)=>'<label class="opt" data-correct="'+(c.correct?1:0)+'"><input type="radio" name="lq" value="'+i+'">'+c.t+'</label>').join('')+'</div><div class="feedback" id="learn-fb"></div>';
+    host.innerHTML=inner;
+    host.querySelectorAll('#learn-opts .opt input').forEach(r=>r.addEventListener('change',()=>answerChoice(q,r)));
+  } else if(mode==='type'){
+    inner+='<input type="text" class="fill" id="learn-input" placeholder="Type the answer…" autocomplete="off"><div style="margin-top:10px;display:flex;gap:8px"><button class="btn primary" id="learn-submit">Answer</button><button class="btn" id="learn-dontknow">Don’t know</button></div><div class="feedback" id="learn-fb"></div>';
+    host.innerHTML=inner;
+    const input=document.getElementById('learn-input'); input.focus();
+    input.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); answerTyped(q); } });
+    document.getElementById('learn-submit').addEventListener('click',()=>answerTyped(q));
+    document.getElementById('learn-dontknow').addEventListener('click',()=>{ const i=document.getElementById('learn-input'); if(i)i.disabled=true; afterAnswer(q,false); });
+  } else {
+    inner+='<input type="text" class="fill" id="learn-input" placeholder="Type your answer, then reveal…" autocomplete="off"><button class="btn primary" id="learn-reveal" style="margin-top:10px">Show answer</button><div class="feedback" id="learn-fb"></div>';
+    host.innerHTML=inner;
+    const input=document.getElementById('learn-input'); input.focus();
+    input.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); revealSelf(q); } });
+    document.getElementById('learn-reveal').addEventListener('click',()=>revealSelf(q));
+  }
+}
+
+function answerChoice(q,r){
+  if(learnLocked) return;
+  document.querySelectorAll('#learn-opts .opt input').forEach(x=>x.disabled=true);
+  const correct = r.parentElement.dataset.correct==='1';
+  document.querySelectorAll('#learn-opts .opt').forEach(opt=>{
+    if(opt.dataset.correct==='1') opt.classList.add('correct');
+    else if(opt.querySelector('input').checked) opt.classList.add('wrong');
+  });
+  afterAnswer(q,correct);
+}
+function typedCorrect(q,val){
+  const v=norm(val); if(!v) return false;
+  const accepts = q.type==='fill'?q.accept:[canonical(q)];
+  return accepts.some(a=>{const na=norm(a); if(!na) return false; return na===v || v.includes(na) || (na.length>=4 && na.includes(v) && v.length>=Math.ceil(na.length*0.6)); });
+}
+function answerTyped(q){
+  if(learnLocked) return;
+  const val=document.getElementById('learn-input').value;
+  if(!norm(val)) return;
+  const inp=document.getElementById('learn-input'); if(inp) inp.disabled=true;
+  const sb=document.getElementById('learn-submit'); if(sb) sb.disabled=true;
+  afterAnswer(q, typedCorrect(q,val));
+}
+function revealSelf(q){
+  if(learnLocked) return;
+  const rb=document.getElementById('learn-reveal'); if(rb) rb.style.display='none';
+  const inp=document.getElementById('learn-input'); if(inp) inp.disabled=true;
+  const fb=document.getElementById('learn-fb');
+  fb.className='feedback show ok';
+  fb.innerHTML='<b>Answer:</b> '+canonical(q)+(q.why?('<div class="reveal">'+q.why+'</div>'):'')+
+    '<div class="selfgrade"><button class="btn" id="self-right">✅ I was right</button><button class="btn" id="self-wrong">❌ I missed it</button></div>';
+  document.getElementById('self-right').addEventListener('click',()=>afterAnswer(q,true));
+  document.getElementById('self-wrong').addEventListener('click',()=>afterAnswer(q,false));
+}
+
+function requeue(q){ const pos=Math.min(roundQueue.length, roundPtr+3); roundQueue.splice(pos,0,q); }
+
+function afterAnswer(q,correct){
+  if(learnLocked) return; learnLocked=true;
+  const was=lvl(q);
+  if(correct){ setLvl(q, Math.min(2, was+1)); } else { setLvl(q, 0); requeue(q); }
+  updateBuckets();
+  const mastered = correct && lvl(q)>=2;
+  const fb=document.getElementById('learn-fb');
+  fb.className='feedback show '+(correct?'ok':'err');
+  fb.innerHTML=(correct?(mastered?'🟢 Correct — mastered! ':'✅ Correct. '):'❌ Not quite. ')+
+    (correct?'':'<b>Answer:</b> '+canonical(q)+' ')+
+    (q.why?('<div class="reveal">'+q.why+'</div>'):'')+
+    '<button class="btn primary learn-continue" id="learn-next">Continue →</button>';
+  const nb=document.getElementById('learn-next'); nb.addEventListener('click',advance); nb.focus();
+}
+function advance(){ roundPtr++; renderQuestion(); }
+
+function roundSummary(){
+  updateBuckets();
+  const remaining=learnPool.filter(q=>lvl(q)<2).length;
+  const mastered=learnPool.length-remaining;
+  if(remaining===0){ completion(); return; }
+  const pct=Math.round(mastered/learnPool.length*100);
+  document.getElementById('learn-summary').innerHTML=
+    '<div class="card learn-summary-card"><div class="big">Round '+roundNum+' complete 🎉</div>'+
+    '<div class="ring"><b style="color:var(--good)">'+mastered+'</b> mastered · <b style="color:var(--gold)">'+remaining+'</b> to go · '+pct+'%</div>'+
+    '<div class="learn-progress" style="max-width:420px;margin:0 auto 16px"><i style="width:'+pct+'%"></i></div>'+
+    '<div style="display:flex;gap:8px;justify-content:center"><button class="btn primary" id="learn-continue-round">Continue →</button><button class="btn" id="learn-summary-exit">Save &amp; exit</button></div></div>';
+  show('learn-summary');
+  document.getElementById('learn-continue-round').addEventListener('click',()=>{ roundNum++; startRound(); });
+  document.getElementById('learn-summary-exit').addEventListener('click',()=>{ show('learn-start'); renderOverview(); });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function completion(){
+  document.getElementById('learn-summary').innerHTML=
+    '<div class="card learn-summary-card"><div class="big">🏆 All '+learnPool.length+' mastered!</div>'+
+    '<div class="ring">You’ve mastered every term in this scope. Come back before the exam to keep it fresh.</div>'+
+    '<div style="display:flex;gap:8px;justify-content:center"><button class="btn primary" id="learn-relearn">↺ Reset &amp; relearn</button><button class="btn" id="learn-done-exit">Back to setup</button></div></div>';
+  show('learn-summary');
+  document.getElementById('learn-relearn').addEventListener('click',()=>{ learnPool.forEach(q=>{delete learnLevels[qKey(q)];}); saveLevels(); roundNum=1; startRound(); });
+  document.getElementById('learn-done-exit').addEventListener('click',()=>{ show('learn-start'); renderOverview(); });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+renderOverview();
+
+/* ---------- CASE-MATCHING GAME ---------- */
+const CASE_PAIRS = [
+  {m:6, case:"Matthews v. Ocean Nutrition", principle:"Dismissal damages include bonuses/incentives earned during the reasonable notice period unless clearly excluded."},
+  {m:6, case:"Uber v. Heller", principle:"An arbitration clause with prohibitive foreign costs was unconscionable and invalid, so Canadian courts had jurisdiction."},
+  {m:7, case:"Donoghue v. Stevenson", principle:"The neighbour principle — a manufacturer owes a duty of care to the ultimate consumer of its product."},
+  {m:8, case:"Whitmill v. Warner Bros.", principle:"Original tattoo designs are copyrightable; exact copying with no real parody can infringe (the Mike Tyson tattoo)."},
+  {m:8, case:"'The Pitt' (Crichton estate v. Warner Bros.)", principle:"A disguised derivative work can breach a 'frozen rights' / approval clause (alleged ER reboot)."},
+  {m:8, case:"Louis Vuitton v. Haute Diggity Dog", principle:"An obvious parody with no likelihood of confusion ('Chewy Vuitton' dog toy) is not trademark infringement."},
+  {m:8, case:"Disney v. West Edmonton Mall", principle:"Trademark protection extends only to the goods/services the mark is actually used with (Fantasyland park vs. hotel)."},
+  {m:8, case:"NTP v. BlackBerry", principle:"A non-practicing entity can enforce and license patents it never manufactures (patent-troll model)."},
+  {m:9, case:"Shafron v. KRG Insurance", principle:"Ambiguity in a restrictive covenant is fatal; courts won't use notional severance to save it ('Metropolitan City of Vancouver')."},
+  {m:9, case:"Burgess v. Industrial Frictions", principle:"A benefit conditioned on not competing / not breaching a fiduciary duty is an economic disincentive, more readily enforced."}
+];
+
+let mgPairs=[], mgSelCase=null, mgMatched=0, mgMiss=0, mgTimer=null, mgStart=0, mgTotal=0;
+
+function mgFmt(s){const m=Math.floor(s/60),ss=s%60;return m+':'+(ss<10?'0':'')+ss;}
+function mgTick(){ if(!mgStart) return; const s=Math.floor((Date.now()-mgStart)/1000); document.getElementById('match-time').textContent=mgFmt(s); }
+function mgStartTimer(){ if(mgStart) return; mgStart=Date.now(); mgTimer=setInterval(mgTick,1000); }
+function mgStopTimer(){ if(mgTimer){clearInterval(mgTimer); mgTimer=null;} }
+
+function newMatchGame(){
+  mgStopTimer(); mgStart=0; mgSelCase=null; mgMatched=0; mgMiss=0;
+  const n=parseInt(document.getElementById('match-count').value,10);
+  mgPairs=shuffle(CASE_PAIRS).slice(0,Math.min(n,CASE_PAIRS.length)).map((p,i)=>Object.assign({id:i},p));
+  mgTotal=mgPairs.length;
+  document.getElementById('match-time').textContent='0:00';
+  document.getElementById('match-found').textContent='0';
+  document.getElementById('match-total').textContent=mgTotal;
+  document.getElementById('match-miss').textContent='0';
+  document.getElementById('match-done').innerHTML='';
+  const cases=shuffle(mgPairs), princ=shuffle(mgPairs);
+  const cEl=document.getElementById('match-cases'), pEl=document.getElementById('match-principles');
+  cEl.innerHTML=cases.map(p=>`<div class="match-item case" data-id="${p.id}"><b>${p.case}</b><div class="muted" style="font-size:11.5px;margin-top:2px">Module ${p.m}</div></div>`).join('');
+  pEl.innerHTML=princ.map(p=>`<div class="match-item principle" data-id="${p.id}">${p.principle}</div>`).join('');
+  cEl.querySelectorAll('.match-item').forEach(el=>el.addEventListener('click',()=>selectCase(el)));
+  pEl.querySelectorAll('.match-item').forEach(el=>el.addEventListener('click',()=>selectPrinciple(el)));
+}
+function selectCase(el){
+  if(el.classList.contains('matched')) return;
+  mgStartTimer();
+  document.querySelectorAll('#match-cases .match-item').forEach(x=>x.classList.remove('selected'));
+  el.classList.add('selected');
+  mgSelCase=el;
+}
+function selectPrinciple(el){
+  if(el.classList.contains('matched')) return;
+  mgStartTimer();
+  if(!mgSelCase){ el.classList.add('flash-wrong'); setTimeout(()=>el.classList.remove('flash-wrong'),350); return; }
+  if(el.dataset.id===mgSelCase.dataset.id){
+    el.classList.add('matched'); mgSelCase.classList.add('matched'); mgSelCase.classList.remove('selected');
+    mgSelCase=null; mgMatched++;
+    document.getElementById('match-found').textContent=mgMatched;
+    if(mgMatched===mgTotal) finishMatch();
+  }else{
+    const wrongCase=mgSelCase;
+    el.classList.add('flash-wrong'); wrongCase.classList.add('flash-wrong');
+    setTimeout(()=>{el.classList.remove('flash-wrong'); wrongCase.classList.remove('flash-wrong','selected');},450);
+    mgSelCase=null; mgMiss++;
+    document.getElementById('match-miss').textContent=mgMiss;
+  }
+}
+function finishMatch(){
+  mgStopTimer();
+  const s=Math.floor((Date.now()-mgStart)/1000);
+  let msg = mgMiss===0 ? '🏆 Flawless — perfect recall!' : mgMiss<=2 ? '💪 Great — almost perfect.' : '📚 Nice work — run it again to sharpen up.';
+  document.getElementById('match-done').innerHTML=
+    `<div class="match-done"><div class="big">✅ Matched all ${mgTotal}!</div>
+      <div style="margin:8px 0;color:var(--ink)">Time <b>${mgFmt(s)}</b> · Mistakes <b>${mgMiss}</b></div>
+      <div style="font-weight:700;color:var(--ink)">${msg}</div></div>`;
+}
+document.getElementById('match-new').addEventListener('click',newMatchGame);
+document.getElementById('match-count').addEventListener('change',newMatchGame);
+newMatchGame();
+</script>
+</body>
+</html>
